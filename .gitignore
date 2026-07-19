@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# Obsidian workspace (local UI state, not content)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Tolaria / agent runtime temp
+*.log
+.cache/
+
+# OS / editor cruft
+*.swp
+~*
