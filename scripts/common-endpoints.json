@@ -1,0 +1,121 @@
+{
+  "version": "2026-08-12",
+  "description": "Common local service endpoints — same ports everywhere; host paths differ per machine profile.",
+  "machines": {
+    "m1-bharat-preeti": {
+      "label": "MacBook Air M1 8GB (test / preetijhawar)",
+      "username": "preetijhawar",
+      "chip": "Apple M1",
+      "ram_gb": 8,
+      "role": "test-laptop"
+    },
+    "m4-bharatpreeti": {
+      "label": "Mac M4 (primary / bharatpreeti)",
+      "username": "bharatpreeti",
+      "chip": "Apple M4",
+      "ram_gb": null,
+      "role": "primary-build"
+    },
+    "m5-machine-3": {
+      "label": "Mac M5 (upcoming machine 3)",
+      "username": "bharatpreeti",
+      "chip": "Apple M5",
+      "ram_gb": 16,
+      "role": "production-gpu-metal"
+    }
+  },
+  "vault": {
+    "github": "https://github.com/Bharatcheski/tolaria-vault.git",
+    "gitlab": "https://gitlab.com/Bharatcheski/tolaria-vault.git",
+    "branch": "main",
+    "remote_github": "origin",
+    "remote_gitlab": "gitlab"
+  },
+  "paths": {
+    "vault_root": "$HOME/Documents/Obsidian_AI_Memory",
+    "desktop_symlink": "$HOME/Desktop/tolaria-vault",
+    "tolaria_mcp": "$HOME/Desktop/Grok-Agent/tolaria-mcp",
+    "grok_agent": "$HOME/Desktop/Grok-Agent"
+  },
+  "env": {
+    "OBSIDIAN_VAULT_PATH": "$HOME/Documents/Obsidian_AI_Memory",
+    "TOLARIA_WORK_PATH": "$HOME/Documents/Obsidian_AI_Memory",
+    "TOLARIA_PERSONAL_PATH": "$HOME/Documents/Obsidian_AI_Memory",
+    "TOLARIA_GIT_REMOTE": "origin",
+    "TOLARIA_GIT_BRANCH": "main"
+  },
+  "endpoints": {
+    "ollama": {
+      "base": "http://127.0.0.1:11434",
+      "api_tags": "http://127.0.0.1:11434/api/tags",
+      "note": "Removed on M4 2026-08-12; use MLX on Apple Silicon instead"
+    },
+    "mlx_lm_server": {
+      "base": "http://127.0.0.1:8080",
+      "start": "mlx_lm.server",
+      "note": "Apple Metal — primary local LLM on M4/M5"
+    },
+    "openclaw_gateway": {
+      "ws": "ws://127.0.0.1:18789",
+      "token_file": "$HOME/.openclaw/gateway-token.txt"
+    },
+    "open_webui": {
+      "app": "http://127.0.0.1:8080",
+      "scripts": "http://127.0.0.1:3000"
+    },
+    "litellm_router": {
+      "base": "http://127.0.0.1:4000",
+      "default": "off"
+    },
+    "deerflow": {
+      "dev": "http://127.0.0.1:5173",
+      "path": "$HOME/Desktop/Grok-Agent/deer-flow"
+    },
+    "playwright_cdp": {
+      "chrome_debug": "http://127.0.0.1:9222",
+      "tolaria_webkit": "http://127.0.0.1:9223"
+    },
+    "openrouter": {
+      "base": "https://openrouter.ai/api/v1"
+    },
+    "cursor_cloud_agents": {
+      "web": "https://cursor.com/agents",
+      "docs": "https://cursor.com/docs/cloud-agent/capabilities"
+    },
+    "cuda_cloud": {
+      "note": "CUDA not on Mac — use Cursor Cloud Agent Linux GPU VM",
+      "setup_script": "$HOME/setup-cuda-cloud-vm.sh"
+    }
+  },
+  "mcp_servers": {
+    "tolaria": {
+      "command": "node",
+      "args": ["$HOME/Desktop/Grok-Agent/tolaria-mcp/dist/index.js"],
+      "env": {
+        "TOLARIA_PERSONAL_PATH": "$HOME/Documents/Obsidian_AI_Memory",
+        "TOLARIA_WORK_PATH": "$HOME/Documents/Obsidian_AI_Memory"
+      }
+    },
+    "cua-driver": {
+      "command": "$HOME/.local/bin/cua-driver",
+      "args": ["mcp"]
+    },
+    "openclaw": {
+      "command": "/opt/homebrew/bin/openclaw",
+      "args": ["mcp", "serve", "--url", "ws://127.0.0.1:18789", "--token-file", "$HOME/.openclaw/gateway-token.txt"]
+    },
+    "computer-use": {
+      "command": "npx",
+      "args": ["-y", "@onixhdz/computer-use-mcp"]
+    }
+  },
+  "tolaria_mcp_tools": [
+    "tolaria_get_taxonomy",
+    "tolaria_list_notes",
+    "tolaria_read_note",
+    "tolaria_create_note",
+    "tolaria_update_note",
+    "tolaria_capture",
+    "tolaria_delete_note"
+  ]
+}

@@ -9,13 +9,17 @@ updated: 2026-08-12
 
 **One repo, many Macs.** GitHub is the cross-machine source of truth. iCloud Documents is a local convenience layer on each Mac — always reconcile with git when switching machines.
 
-## GitHub (canonical)
+## Git remotes (GitHub + GitLab)
 
-| Item | Value |
-|------|--------|
-| Repo | `https://github.com/Bharatcheski/tolaria-vault` |
-| Branch | `main` |
-| Remote | `origin` |
+| Remote | URL | Role |
+|--------|-----|------|
+| `origin` | `https://github.com/Bharatcheski/tolaria-vault` | Primary (GitHub) |
+| `gitlab` | `https://gitlab.com/Bharatcheski/tolaria-vault` | Mirror |
+| Branch | `main` | Both remotes |
+
+Push to both after commits: `git push origin main && git push gitlab main`
+
+See also: [[Common-Endpoints]] · [[Machine-Profiles]] · `scripts/common-endpoints.json`
 
 ## Per-machine paths
 
