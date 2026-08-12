@@ -1,20 +1,24 @@
 ---
 type: memory
 title: Local Memory Shared Vault
-tags: [memory, obsidian, tolaria, bionic]
-updated: 2026-08-07
+tags: [memory, obsidian, tolaria, bionic, multi-machine]
+updated: 2026-08-12
 ---
 
-# Local memory hub (all agents)
+# Local memory hub (all agents, all Macs)
 
-**Vault root (source of truth):**
-`/Users/preetijhawar/Documents/Obsidian_AI_Memory`
+**GitHub:** `Bharatcheski/tolaria-vault` (same repo on every machine)
+
+| Machine | Vault root |
+|---------|------------|
+| **bharatpreeti** (this Mac) | `/Users/bharatpreeti/Documents/Obsidian_AI_Memory` |
+| **preetijhawar** (other Mac) | `/Users/preetijhawar/Documents/Obsidian_AI_Memory` |
 
 | Client | How it uses this vault |
 |--------|------------------------|
-| **Obsidian** | Open folder as vault |
-| **Tolaria** | `TOLARIA_WORK_PATH=/Users/preetijhawar/Documents/Obsidian_AI_Memory` (Cursor + Hermes MCP) |
-| **Bionic** | Project folder: `/Users/preetijhawar/Documents/Obsidian_AI_Memory/01-Projects/Bionic-Local-Memory` |
-| **Grok / OpenClaw / Buzz** | Notes & stack guides under `00-Agent/`, `03-Memory/` |
+| **Obsidian** | Open vault root as vault on each Mac |
+| **Tolaria** | `TOLARIA_WORK_PATH=<vault root on this machine>` |
+| **Bionic** | `01-Projects/Bionic-Local-Memory/` (in-repo, not symlinks) |
+| **Grok / OpenClaw / Buzz** | `00-Agent/`, `03-Memory/` |
 
-Bionic project path: `01-Projects/Bionic-Local-Memory`
+Full sync workflow: [[Multi-Machine-Sync]]

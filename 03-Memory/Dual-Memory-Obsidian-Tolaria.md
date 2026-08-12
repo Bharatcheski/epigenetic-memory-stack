@@ -7,20 +7,17 @@ updated: 2026-08-12
 
 # Dual Memory — Obsidian + Tolaria
 
-**One vault**, shared by Obsidian, Tolaria, Grok, and GitHub. Backed by **iCloud Documents**.
-
-## Source of truth
-
-`/Users/bharatpreeti/Documents/Obsidian_AI_Memory`
+**Vault root on this Mac:** `~/Documents/Obsidian_AI_Memory`  
+**Desktop shortcut:** `~/Desktop/tolaria-vault` → symlink to vault root  
+**Other Macs:** same repo path under their `$HOME` (e.g. `preetijhawar`) — see [[Multi-Machine-Sync]].
 
 | Layer | How |
 |-------|-----|
-| **Obsidian** | Open this folder as vault |
-| **iCloud Drive** | Same path via Documents sync |
-| **Desktop/tolaria-vault** | Symlink → this vault |
-| **Tolaria MCP** | `TOLARIA_*_PATH` → this vault |
+| **Obsidian** | Open vault root folder |
+| **iCloud Drive** | `Documents/` syncs locally per Mac |
+| **GitHub** | `Bharatcheski/tolaria-vault` — canonical cross-machine sync |
+| **Tolaria MCP** | `TOLARIA_WORK_PATH` → vault root on this machine |
 | **Grok-Agent** | Hub + `tolaria-mcp` on Desktop |
-| **GitHub** | `https://github.com/Bharatcheski/tolaria-vault.git` |
 
 ## Env
 
