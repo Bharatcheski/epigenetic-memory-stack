@@ -1,47 +1,61 @@
 ---
 type: memory
-title: Dual Memory — Obsidian + Tolaria
-tags: [memory, obsidian, tolaria, hermes, grok]
-updated: 2026-07-18
+title: Dual Memory — Obsidian + Tolaria + iCloud + GitHub
+tags: [memory, obsidian, tolaria, grok, icloud, github]
+updated: 2026-08-12
 ---
 
 # Dual Memory — Obsidian + Tolaria
 
-One vault, two front-ends, Hermes owns Tolaria wiring for agents.
+**One vault**, shared by Obsidian, Tolaria, Grok, and GitHub. Backed by **iCloud Documents**.
 
-## Shared vault (source of truth)
+## Source of truth
 
-`/Users/preetijhawar/Documents/Obsidian_AI_Memory`
+`/Users/bharatpreeti/Documents/Obsidian_AI_Memory`
 
-| Layer | Who | How |
-|-------|-----|-----|
-| **Obsidian** | You + agents (file tools / obsidian skill) | Open folder as vault; `OBSIDIAN_VAULT_PATH` |
-| **Tolaria.app** | You (desktop KB) | Open same folder in Tolaria |
-| **Tolaria MCP** | **Hermes** + Grok CLI | `tolaria_*` tools → `TOLARIA_WORK_PATH` |
-| **Hermes built-in** | Hermes sessions | `~/.hermes/memories/MEMORY.md` + `USER.md` |
+| Layer | How |
+|-------|-----|
+| **Obsidian** | Open this folder as vault |
+| **iCloud Drive** | Same path via Documents sync |
+| **Desktop/tolaria-vault** | Symlink → this vault |
+| **Tolaria MCP** | `TOLARIA_*_PATH` → this vault |
+| **Grok-Agent** | Hub + `tolaria-mcp` on Desktop |
+| **GitHub** | `https://github.com/Bharatcheski/tolaria-vault.git` |
 
-## Hermes config (done)
+## Env
 
-- Model: `tencent/hy3:free` via OpenRouter
-- `mcp_servers.tolaria` → node `~/Desktop/Grok-Agent/tolaria-mcp/dist/index.js`
-- Env: `TOLARIA_DISABLE_GIT_SYNC=true` (vault is not a git repo)
-- Skills: `obsidian`, `second-brain-stack`
+```bash
+export OBSIDIAN_VAULT_PATH="$HOME/Documents/Obsidian_AI_Memory"
+export TOLARIA_PERSONAL_PATH="$HOME/Documents/Obsidian_AI_Memory"
+export TOLARIA_WORK_PATH="$HOME/Documents/Obsidian_AI_Memory"
+export TOLARIA_DISABLE_GIT_SYNC=true
+```
 
 ## Write policy
 
 | Content | Where |
 |---------|--------|
-| Stable project facts, SOPs, preferences | `03-Memory/` |
-| Agent profiles / skill set | `00-Agent/` |
+| Stable facts / SOPs | `03-Memory/` |
+| Agent profiles | `00-Agent/` |
 | Project hubs | `01-Projects/` |
 | Chat exports | `02-Chats/` |
-| Ephemeral session facts | Hermes `MEMORY.md` |
+| Inbox | `04-Inbox/` |
 | **Never** | API keys / passwords in markdown |
+
+## Git
+
+```bash
+cd ~/Documents/Obsidian_AI_Memory
+git status
+git pull origin main
+# after edits:
+git add -A && git commit -m "vault: update" && git push origin main
+```
 
 ## Verify
 
 ```bash
-hermes mcp test tolaria   # 7 tools
-hermes config get model   # tencent/hy3:free
 ls "$OBSIDIAN_VAULT_PATH/HOME.md"
+ls ~/Desktop/tolaria-vault/HOME.md
+git -C "$OBSIDIAN_VAULT_PATH" remote -v
 ```

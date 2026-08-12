@@ -1,45 +1,31 @@
 ---
-type: memory
-title: Master Tool & Skill Lists — Ingest
-source: files-9c053d04.zip
-ingested: 2026-07-18
-tags: [hermes, tolaria, skills, tools, lovable-stitch, stack]
-vault_path: 00-Agent/Master-Tool-Skill-Lists
+type: note
+title: Master Tool Skill Lists — Tolaria copy
+updated: 2026-08-07
+tags: [tolaria, tools, skills]
+source: Downloads/files-9c053d04
 ---
 
-# Master Tool & Skill Lists (ingested for Hermes + Tolaria)
+# Master Tool Skill Lists (Tolaria)
 
-**Source ZIP (kept):**
-- [[files-9c053d04.zip]] (also in `04-Inbox/files-9c053d04.zip`)
-- Original: `~/Downloads/files-9c053d04.zip`
+**Copied for future use:** 2026-08-06
 
-**Files:**
-| File | Use |
-|------|-----|
-| [[Master_Tool_Skill_List_Basic_Curated]] | Generic stack skills/tools (Hermes brain, OpenClaw, DeerFlow, browser, Ollama, routers) |
-| [[Lovable_Stitch_Master_Tool_Skill_List_Curated]] | Fashion/Lovable Stitch AI employee stack |
-| Master_Tool_Skill_List_Basic_Curated.pdf | PDF of basic list |
-| create_master_pdf.py | PDF generator script |
+## Mirror locations (keep in sync)
 
-## How Hermes should use this
+| Place | Path |
+|-------|------|
+| **Cursor + Codex hub** | `Desktop/master toolkit/` |
+| **Grok local mirror** | `Desktop/Grok-Agent/tolaria-memory/Master-Tool-Skill-Lists/` |
+| **This vault** | `Documents/Obsidian_AI_Memory/00-Agent/Master-Tool-Skill-Lists/` |
 
-1. Read this folder when planning stack or skills.
-2. Prefer **current live stack** over dated list where they diverge (e.g. we use OpenRouter + Browser Use Desktop now; Gemma local was removed).
-3. Cross-check with [[SKILL-SET]], [[STACK-BUILD]], [[Dual-Memory-Obsidian-Tolaria]].
+| File | Role |
+|------|------|
+| Master_Tool_Skill_List_Basic_Curated.md | Basic curated list |
+| Lovable_Stitch_Master_Tool_Skill_List_Curated.md | Lovable/Stitch list |
+| Master_Tool_Skill_List_Basic_Curated.pdf | PDF |
+| create_master_pdf.py | PDF script |
+| files-9c053d04.zip | Original archive |
 
-## Live stack overrides (2026-07-18)
+Hub-only (in `Desktop/master toolkit/`): `README.md`, `AGENTS.md`, `INGEST.md`
 
-- Primary coding: **Grok CLI**
-- Hermes: skills/ops/Tolaria (on demand)
-- Browser agents: **Browser Use Desktop** installed
-- Heavy lift: **DeerFlow** (on demand)
-- OpenClaw: installed, gateway off by default
-- Inference for agents: **OpenRouter** (Hy3/Nemotron); Ollama local empty
-- Dual memory: vault + Tolaria MCP
-
-## CTO list highlights (from zip)
-
-- Hermes as primary brain · OpenClaw core · DeerFlow heavy
-- Browser-Harness / browser tools · LiteLLM as router (aspirational)
-- Local Ollama on external drive (plan for M4 16GB; not current M1)
-- Fashion pipeline skills in Lovable Stitch list
+When updating the basic curated list, sync `.md` and `.pdf` across all three mirror paths.

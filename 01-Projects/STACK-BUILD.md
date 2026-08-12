@@ -80,6 +80,7 @@ You (chat / phone / TikTok workflow later)
 | 10b | **browse.sh** (Hermes `browse-sh`) | ✅ available via Hermes | Free CLI skills catalog; ~50× token savings; complements harness |
 | 11 | **OpenClaw** | ⬜ planned | From share + long-way; TikTok automation path |
 | 12 | **Hermes Agent** | ✅ takeover 2026-07-18 | OpenRouter default; keys still needed in ~/.hermes/.env |
+| 18 | **Cursor** (IDE) | ✅ adopted 2026-07-19 | Both agents can drive it: Grok `resume-cursor` (Grok skill pack); Hermes via computer_use/terminal. Grok took over a Cursor session 2026-07-05 (project Mac-Cleanup-Chrome). Standing dev environment, not just one-off. |
 | 13 | **Atomic Chat / Atomic Bot** | ⬜ evaluate | Local chat UI comparison (share) |
 | 14 | QClaw (Tencent) | ⬜ optional | Easier phone→PC; related to OpenClaw family |
 | 15 | Postiz + OpenRouter (Railway) | ⬜ | Social schedule + AI captions |

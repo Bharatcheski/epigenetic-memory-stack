@@ -15,3 +15,6 @@
 # OS / editor cruft
 *.swp
 ~*
+
+# Local symlinks to paths outside this machine
+Bionic-Project

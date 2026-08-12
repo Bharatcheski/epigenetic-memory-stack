@@ -100,3 +100,20 @@ Do **not** paste the token into chat.
 | A7 | **iPhone support** | ⬜ later | Mobile control / Shortcuts / agent channel |
 
 **Priority:** n8n first (automation). Do not install ComfyUI+CutClaw+MolmoWeb+n8n same day on 8GB.
+
+## Higgsfield — Cinematic Studio / Director Suite (started 2026-07-19)
+
+| # | Task | Status | Notes |
+|---|------|--------|-------|
+| H1 | Install Higgsfield CLI (`npm i -g @higgsfield/cli`) | ✅ | v1.1.19 at ~/.local/bin/higgsfield; aliases hf, higgs |
+| H2 | `higgsfield auth login` (browser OAuth) | ✅ | design@pritij.com |
+| H3 | Select workspace | ✅ | Private (23843f7c…), basic plan, 150 credits/mo |
+| H4 | Install Higgsfield skills (`npx skills add higgsfield-ai/skills -y -g`) | ✅ | 7 skills in ~/.hermes/skills (symlinks to ~/.agents/skills); PromptScript type |
+| H5 | Register Higgsfield MCP in Hermes config | ⚠ | saved disabled; needs `hermes mcp login higgsfield` (OAuth) — optional, CLI path preferred |
+| H6 | **Set up consistency (soul refs) for storyboard** | ⬜ **in progress** | need from user: (a) character name + 5–20 ref images folder path, (b) location description. Then: `higgsfield soul-id create --name <X> --soul-cinematic --image …` + `soul-id wait`, `cinematic_studio_soul_location` for set |
+| H7 | Generate storyboard proof shot | ⬜ | use `cinematic_studio_3_5` or `3_0` with `multi_shots`+`multi_prompt` (shot sequence). Cost-check first vs 150 credits |
+| H8 | Assemble storyboard doc (PDF/HTML) in vault | ⬜ | after frames generated |
+
+**Key facts:** Cinematic Studio = the "director suite". `multi_shots=true` + `multi_shot_mode=custom` + `multi_prompt[]` = shot-sequence storyboard. Soul refs keep actor + location consistent. Workflows: cinematic_studio_3_0 / _video_3_5 (best director controls: camera_style, color_grading, light_scheme) / _video_v2 / _image / _soul_cast / _soul_location / soul_cinema_studio.
+
+**Credit caution:** 150/mo basic. soul-id training + generations consume credits — cost-check before batch.

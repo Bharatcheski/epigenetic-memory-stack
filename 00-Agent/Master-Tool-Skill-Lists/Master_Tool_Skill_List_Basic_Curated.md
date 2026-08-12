@@ -56,11 +56,15 @@
 
 | Tool                  | Type                          | Role                                      | Recommendation      | Notes |
 |-----------------------|-------------------------------|-------------------------------------------|---------------------|-------|
-| Browser-Harness      | Self-healing CDP             | Live self-editing browser automation     | Primary for complex tasks | Agent writes missing functions itself |
+| **Browser Use**       | MCP + Desktop app             | Primary browser agent in Cursor + cookie-sync Chromium | **Primary (Cursor)** | MCP: `uvx browser-use --mcp` in `~/.cursor/mcp.json`; Desktop: `/Applications/Browser Use.app` |
+| Browser-Harness      | Self-healing CDP             | Live self-editing browser automation     | Secondary for complex tasks | Agent writes missing functions itself |
+| **cua-driver** (MCP)  | Native CDP                   | Exact Chrome tab control in Cursor       | Cursor complement   | Paired with browser-use |
 | MolmoWeb (Ai2)       | Screenshot-based visual      | Pixel-level visual browser control       | Strong visual layer | Robust against UI changes |
-| Playwright           | Headless browser             | Structured automation & scraping         | Reliable base       | — |
+| Playwright           | Headless browser             | Structured automation & scraping         | Reliable base       | `~/Desktop/Grok-Agent/playwright-setup` |
 | Crawl4AI             | LLM-powered crawler          | Clean structured output from web         | Modern local alternative to Firecrawl | Fully self-hosted option |
 | Firecrawl            | Web scraping API             | Structured Markdown/JSON from pages      | Supporting          | Self-hosted version available |
+
+**Removed from stack:** UI-TARS Desktop / `ui-tars-browser` MCP — requires paid HF GPU or 16GB+ RAM for local VLM.
 
 ---
 
@@ -119,7 +123,7 @@
 - **Brain**: Hermes v0.12 (multi-agent capable)
 - **Router**: LiteLLM (self-hosted)
 - **Inference**: Local Ollama (Qwen3.6-35B-A3B primary + Gemma 4b for speed) on external drive
-- **Browser**: Browser-Harness + MolmoWeb
+- **Browser**: Browser Use (Cursor MCP + Desktop) + Playwright + cua-driver
 - **Video**: ComfyUI ecosystem + CutClaw
 - **Automation**: n8n + gws CLI
 - **Edge**: Xiaomi + iPhone supported
