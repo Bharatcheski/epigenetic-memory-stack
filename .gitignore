@@ -11,6 +11,8 @@
 # Tolaria / agent runtime temp
 *.log
 .cache/
+__pycache__/
+*.pyc
 
 # OS / editor cruft
 *.swp
