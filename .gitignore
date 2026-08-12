@@ -18,3 +18,6 @@
 
 # Local symlinks to paths outside this machine
 Bionic-Project
+
+# Local git dir (iCloud-safe; do not commit)
+.git.nosync/

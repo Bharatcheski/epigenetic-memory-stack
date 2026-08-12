@@ -88,3 +88,35 @@ Cursor Cloud Agent environment for `Bharatcheski/tolaria-vault` uses the **same 
 - Commit symlinks to another user's home path (e.g. `Bionic-Project` → `/Users/preetijhawar/...`)
 - Edit the same note on two machines without pulling first
 - Store API keys in the vault markdown
+
+
+## This Mac verified (bharatpreeti — 2026-08-12)
+
+| Check | Result |
+|-------|--------|
+| Canonical path | `~/Documents/Obsidian_AI_Memory` |
+| iCloud Documents path | Same realpath (Documents is iCloud-synced) |
+| iCloud Obsidian app folder | Symlink → vault |
+| Desktop `tolaria-vault` | Symlink → vault |
+| Tolaria MCP | Points at vault; `TOLARIA_DISABLE_GIT_SYNC=true` |
+| GitHub | `origin` = `Bharatcheski/tolaria-vault` |
+| `.git` vs iCloud | `.git` → `.git.nosync` so iCloud does **not** sync git internals |
+
+### Obsidian open path (this Mac)
+
+Use either (same folder):
+
+1. **Recommended:** `Documents/Obsidian_AI_Memory`
+2. Or from Obsidian iCloud list: vault linked under iCloud Obsidian Documents
+
+**Tolaria / Cursor / Grok must use the same real folder** — never a second copy.
+
+### Sync rule (multi-machine)
+
+```
+Mac A: pull → edit (Obsidian or Tolaria) → commit → push
+Mac B: pull → edit → commit → push
+```
+
+iCloud may copy markdown in the background; **GitHub wins** if anything conflicts.
+
