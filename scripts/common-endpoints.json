@@ -65,7 +65,19 @@
     },
     "litellm_router": {
       "base": "http://127.0.0.1:4000",
-      "default": "off"
+      "health": "http://127.0.0.1:4000/health",
+      "config": "$HOME/.litellm/config.yaml",
+      "start": "$HOME/.litellm/start.sh",
+      "default": "switchable"
+    },
+    "lm_studio": {
+      "api": "http://127.0.0.1:1234/v1",
+      "app": "/Applications/LM Studio.app",
+      "note": "Start server in LM Studio Server tab after downloading a model"
+    },
+    "browser_use_desktop": {
+      "app": "/Applications/Browser Use.app",
+      "download": "https://github.com/browser-use/desktop/releases/latest/download/Browser-Use-arm64.dmg"
     },
     "deerflow": {
       "dev": "http://127.0.0.1:5173",
