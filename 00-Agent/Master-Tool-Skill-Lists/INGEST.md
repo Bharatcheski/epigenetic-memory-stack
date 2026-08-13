@@ -10,13 +10,18 @@ source: Downloads/files-9c053d04
 
 **Copied for future use:** 2026-08-06
 
-## Mirror locations (keep in sync)
+## Mirror locations (GitHub + local)
 
 | Place | Path |
 |-------|------|
+| **GitHub** | `https://github.com/Bharatcheski/tolaria-vault` (`main`) |
+| **Vault root** | `Documents/Obsidian_AI_Memory/` |
+| **Desktop symlink** | `Desktop/tolaria-vault` |
 | **Cursor + Codex hub** | `Desktop/master toolkit/` |
 | **Grok local mirror** | `Desktop/Grok-Agent/tolaria-memory/Master-Tool-Skill-Lists/` |
-| **This vault** | `Documents/Obsidian_AI_Memory/00-Agent/Master-Tool-Skill-Lists/` |
+| **This folder** | `00-Agent/Master-Tool-Skill-Lists/` |
+
+Tolaria MCP git sync enabled in Cursor, Grok, Hermes — commits use Bharatcheski GitHub identity.
 
 | File | Role |
 |------|------|
