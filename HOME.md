@@ -15,6 +15,7 @@ tags:
 
 ## Start here
 
+0. [[RECREATE-FROM-GITHUB]] — **clone repo on any Mac and rebuild stack**
 1. [[SKILL-SET]] — **lasting skills** (survives Mac swap → M4 8GB)
 2. [[MINI-STACK]] — **test laptop** small stack first
 3. [[STACK-BUILD]] — full / long-way stack
@@ -39,7 +40,9 @@ tags:
 | `03-Memory/` | Decisions, SOPs, preferences (stable facts) |
 | `04-Inbox/` | Drop raw exports (zip, md, txt) before sorting |
 | `90-Templates/` | Note templates |
-| `scripts/` | Re-export Grok CLI chats |
+| `scripts/` | Bootstrap, export chats, endpoints JSON, machine snapshots |
+| `configs/templates/` | Cursor MCP, Grok, Hermes env templates (no secrets) |
+| `03-Memory/Machine-Snapshots/` | Per-Mac stack state for recreation |
 
 ---
 

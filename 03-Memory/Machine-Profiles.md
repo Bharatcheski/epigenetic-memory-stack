@@ -45,14 +45,17 @@ export MACHINE_ID=m4-bharatpreeti   # change: m1-bharat-preeti | m4-bharatpreeti
 
 ## Full stack checklist
 
-### Machine 1 — M1 8GB (`preetijhawar`)
+### Machine 1 — M1 8GB (`preetijhawar`) — **verified 2026-08-13**
 
-- [x] Vault + Obsidian + Tolaria
-- [x] Grok CLI, Codex CLI
-- [x] cua-driver + computer-use MCP
-- [x] Tolaria MCP wired in Cursor
-- [ ] MLX optional (RAM tight) — prefer cloud OpenRouter
-- [ ] One heavy app at a time
+- [x] Vault on GitHub `Bharatcheski/tolaria-vault` + git sync enabled
+- [x] Obsidian + Tolaria + Cursor + Buzz Desktop
+- [x] Grok CLI, Codex CLI, Hermes v0.20, OpenClaw gateway running
+- [x] cua-driver + browser-use + Tolaria MCP in Cursor
+- [x] `Desktop/tolaria-vault` symlink + `scripts/machine-env.sh`
+- [x] Open WebUI :8080, Ollama installed (no models pulled yet)
+- [ ] MLX (RAM tight) — prefer OpenRouter / cloud on 8GB
+
+Snapshot: `03-Memory/Machine-Snapshots/2026-08-13-preetijhawar-preetis-macbook-air.md`
 
 Bootstrap: `scripts/bootstrap-machine.sh m1-bharat-preeti`
 
