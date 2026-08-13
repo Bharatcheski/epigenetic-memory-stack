@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.Spotlight-V100
+.Trashes
+
+# Obsidian workspace (local UI state, not content)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Tolaria / agent runtime temp
+*.log
+.cache/
+
+# OS / editor cruft
+*.swp
+~*
+
+# Local symlinks to paths outside this machine
+Bionic-Project
+
+# Local git dir (iCloud-safe; do not commit)
+.git.nosync/
