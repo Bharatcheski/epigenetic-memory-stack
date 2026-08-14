@@ -31,6 +31,18 @@ echo "-- Core CLI --"
 command -v python3 >/dev/null && ok "python3 ($(python3 --version 2>&1))" || miss "python3"
 command -v jq      >/dev/null && ok "jq" || miss "jq"
 command -v git     >/dev/null && ok "git" || miss "git"
+if command -v grok >/dev/null 2>&1; then
+  ok "grok ($(grok --version 2>&1 | head -1))"
+elif [ -x "${HOME}/.grok/bin/grok" ]; then
+  ok "grok (${HOME}/.grok/bin/grok — add ~/.grok/bin to PATH)"
+else
+  miss "grok (Grok Build CLI — https://github.com/xai-org/grok-build)"
+fi
+if [ -d "${REPO_ROOT}/.cursor/grok-build" ]; then
+  ok ".cursor/grok-build reference clone"
+else
+  miss ".cursor/grok-build reference clone"
+fi
 
 echo
 echo "-- Vault entry points --"

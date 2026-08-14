@@ -26,6 +26,8 @@ Paste or attach this file so other AIs know who “your agent” is and how you 
 |--------|--------|
 | **Name** | Grok (xAI) — CLI agent |
 | **Product** | Grok Build / Grok CLI on macOS |
+| **GitHub** | https://github.com/xai-org/grok-build |
+| **Install** | `curl -fsSL https://x.ai/cli/install.sh \| bash` |
 | **Primary model** | `grok-4.5` (high reasoning) |
 | **Runtime** | Terminal TUI on Preeti’s Mac — **not** browser localhost |
 | **Account** | xAI login (`grok login`) |

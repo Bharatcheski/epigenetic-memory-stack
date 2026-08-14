@@ -39,6 +39,32 @@ if ! command -v jq >/dev/null 2>&1; then
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq jq
 fi
 
+# Grok Build CLI (xAI) — https://github.com/xai-org/grok-build
+export PATH="${HOME}/.grok/bin:${PATH}"
+if ! command -v grok >/dev/null 2>&1; then
+  log "Installing Grok Build CLI from https://x.ai/cli/install.sh"
+  curl -fsSL https://x.ai/cli/install.sh | bash
+  export PATH="${HOME}/.grok/bin:${PATH}"
+else
+  log "Grok Build CLI already installed ($(grok --version 2>&1 | head -1))"
+fi
+
+if command -v grok >/dev/null 2>&1; then
+  log "Grok Build: $(grok --version 2>&1 | head -1) — repo https://github.com/xai-org/grok-build"
+  log "Auth: set XAI_API_KEY or run 'grok login --device-code' for headless/TTY use"
+else
+  log "Warning: grok binary not on PATH after install"
+fi
+
+# Shallow clone of grok-build for agent reference (skills, AGENTS.md patterns, docs).
+GROK_BUILD_REF="${REPO_ROOT}/.cursor/grok-build"
+if [ ! -d "${GROK_BUILD_REF}/.git" ]; then
+  log "Cloning xai-org/grok-build (depth 1) for reference"
+  git clone --depth 1 https://github.com/xai-org/grok-build.git "${GROK_BUILD_REF}"
+else
+  log "grok-build reference already at ${GROK_BUILD_REF}"
+fi
+
 # Optional: install the upstream llm-wiki skill for ingest/query/lint helpers.
 if [ ! -d "${SKILL_ROOT}/scripts" ]; then
   log "Installing llm-wiki skill (codex target)"

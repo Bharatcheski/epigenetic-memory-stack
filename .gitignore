@@ -8,6 +8,9 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 
+# Grok Build reference clone (installed by cloud-agent-install.sh)
+.cursor/grok-build/
+
 # Tolaria / agent runtime temp
 *.log
 .cache/
