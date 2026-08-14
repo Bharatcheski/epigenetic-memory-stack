@@ -1,7 +1,7 @@
 ---
 type: note
 title: Master Tool Skill Lists — Tolaria copy
-updated: 2026-08-07
+updated: 2026-08-14
 tags: [tolaria, tools, skills]
 source: Downloads/files-9c053d04
 ---
@@ -22,6 +22,16 @@ source: Downloads/files-9c053d04
 | **This folder** | `00-Agent/Master-Tool-Skill-Lists/` |
 
 Tolaria MCP git sync enabled in Cursor, Grok, Hermes — commits use Bharatcheski GitHub identity.
+
+## GitHub direct links (`main`)
+
+| File | URL |
+|------|-----|
+| Master_Tool_Skill_List_Basic_Curated.md | https://github.com/Bharatcheski/tolaria-vault/blob/main/00-Agent/Master-Tool-Skill-Lists/Master_Tool_Skill_List_Basic_Curated.md |
+| Lovable_Stitch_Master_Tool_Skill_List_Curated.md | https://github.com/Bharatcheski/tolaria-vault/blob/main/00-Agent/Master-Tool-Skill-Lists/Lovable_Stitch_Master_Tool_Skill_List_Curated.md |
+| Master_Tool_Skill_List_Basic_Curated.pdf | https://github.com/Bharatcheski/tolaria-vault/blob/main/00-Agent/Master-Tool-Skill-Lists/Master_Tool_Skill_List_Basic_Curated.pdf |
+
+Clone / push remote: `https://github.com/Bharatcheski/tolaria-vault.git`
 
 | File | Role |
 |------|------|
