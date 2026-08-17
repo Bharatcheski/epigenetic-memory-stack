@@ -45,15 +45,15 @@ export MACHINE_ID=m4-bharatpreeti   # change: m1-bharat-preeti | m4-bharatpreeti
 
 ## Full stack checklist
 
-### Machine 1 — M1 8GB (`preetijhawar`) — **verified 2026-08-13**
+### Machine 1 — M1 8GB (`preetijhawar`) — **verified 2026-08-17**
 
 - [x] Vault on GitHub `Bharatcheski/tolaria-vault` + git sync enabled
-- [x] Obsidian + Tolaria + Cursor + Buzz Desktop
-- [x] Grok CLI, Codex CLI, Hermes v0.20, OpenClaw gateway running
-- [x] cua-driver + browser-use + Tolaria MCP in Cursor
+- [x] Obsidian + Tolaria + Antigravity IDE + Browser Use + OpenClaw
+- [x] **Local Model Policy**: Heavy 9B models (Qwen 9B) **disabled** to eliminate swap thrashing.
+- [x] **Primary Reasoning**: Cloud APIs (Gemini Pro, OpenRouter, Grok 4.5).
+- [x] **PydanticAI / Local Extraction**: Light tier only (`ibm/granite-4-h-tiny` ~1.2GB or `qwen2.5:1.5b` ~1.1GB).
+- [x] OpenClaw default routed to `openrouter/auto`.
 - [x] `Desktop/tolaria-vault` symlink + `scripts/machine-env.sh`
-- [x] Open WebUI :8080, Ollama installed (no models pulled yet)
-- [ ] MLX (RAM tight) — prefer OpenRouter / cloud on 8GB
 
 Snapshot: `03-Memory/Machine-Snapshots/2026-08-13-preetijhawar-preetis-macbook-air.md`
 
