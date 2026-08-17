@@ -93,7 +93,23 @@ Keep **CLI** and **web** separate so memory stays clear.
 
 ---
 
-## 5. Local Gemma / Open WebUI
+## 5. Gemini (gemini.google.com / Google AI Studio)
+
+1. **Google Takeout / Export**:
+   - Go to [takeout.google.com](https://takeout.google.com) → Select **Gemini** (or **Google AI Studio**) → Export data.
+   - Download the export `.zip` or `.json` file.
+2. **Drop into Inbox**:
+   - Drop the export file into: `Documents/Obsidian_AI_Memory/04-Inbox/`
+3. **Run Import**:
+   ```bash
+   python3 ~/Documents/Obsidian_AI_Memory/scripts/import_gemini_chats.py
+   ```
+4. **Result**:
+   - Notes are converted into `02-Chats/Gemini/*.md` and indexed in `02-Chats/Gemini/INDEX.md`.
+
+---
+
+## 6. Local Gemma / Open WebUI
 
 Open WebUI chats stay in `~/open-webui/data/` (local DB).  
 For memory: copy important answers into `03-Memory/` or a project note — don’t rely on the local DB for migration.
