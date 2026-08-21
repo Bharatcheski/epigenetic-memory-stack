@@ -1,0 +1,16 @@
+{
+  "name": "browser_close_session",
+  "description": "Close a specific browser session by its ID",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session_id": {
+        "type": "string",
+        "description": "The browser session ID to close (get from browser_list_sessions)"
+      }
+    },
+    "required": [
+      "session_id"
+    ]
+  }
+}

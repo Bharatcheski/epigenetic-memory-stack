@@ -1,0 +1,144 @@
+{
+  "name": "set_agent_cursor_motion",
+  "description": "Configure only movement physics and visibility timing for a session cursor.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "arc_flow": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "arc_size": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dwell_after_click_ms": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "end_handle": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "glide_duration_ms": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "idle_hide_ms": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "session": {
+        "type": "string"
+      },
+      "spring": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "start_handle": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "turn_radius": {
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "session"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "motion": {
+        "properties": {
+          "arc_flow": {
+            "format": "double",
+            "type": "number"
+          },
+          "arc_size": {
+            "format": "double",
+            "type": "number"
+          },
+          "dwell_after_click_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "end_handle": {
+            "format": "double",
+            "type": "number"
+          },
+          "glide_duration_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "idle_hide_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "spring": {
+            "format": "double",
+            "type": "number"
+          },
+          "start_handle": {
+            "format": "double",
+            "type": "number"
+          },
+          "turn_radius": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "start_handle",
+          "end_handle",
+          "arc_size",
+          "arc_flow",
+          "spring",
+          "glide_duration_ms",
+          "dwell_after_click_ms",
+          "idle_hide_ms",
+          "turn_radius"
+        ],
+        "type": "object"
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "motion"
+    ],
+    "additionalProperties": true
+  }
+}

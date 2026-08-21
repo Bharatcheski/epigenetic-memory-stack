@@ -1,0 +1,13 @@
+{
+  "name": "browser_get_html",
+  "description": "Get the raw HTML of the current page or a specific element by CSS selector",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "selector": {
+        "type": "string",
+        "description": "Optional CSS selector to get HTML of a specific element. If omitted, returns full page HTML."
+      }
+    }
+  }
+}

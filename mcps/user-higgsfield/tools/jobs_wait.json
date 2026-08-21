@@ -1,0 +1,187 @@
+{
+  "name": "jobs_wait",
+  "description": "Long-poll 1-12 generation jobs together without opening a widget. Waits up to timeout_seconds (default 15, max 15) for every job to reach a terminal state, then returns compact indexed statuses and result URLs. Use job IDs returned by generate_image_batch, generate_video_batch, or generate_audio_batch. For larger sets, choose groups of at most 12 and wait for each group. Permanent lookup failures are returned once without blocking the other jobs; transient lookup failures are retried within the timeout. When all_terminal is false, wait poll_after_seconds before calling again. After every wait group in the user's generation set is terminal, collect their indexed jobs and display them with one show_generation_by_ids call when within that tool's limit. Never use show_generations or call job_display once per batch job.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "jobs": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Stable index returned by the batch generation tool."
+            },
+            "job_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "required": [
+            "index",
+            "job_id"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Full-profile generation jobs to wait for together."
+      },
+      "timeout_seconds": {
+        "default": 15,
+        "description": "Long-poll budget. Use 0 for an immediate snapshot.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 15
+      }
+    },
+    "required": [
+      "jobs"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "jobs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "job_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "waiting",
+                    "queued",
+                    "dna",
+                    "script",
+                    "visuals",
+                    "vision",
+                    "flow",
+                    "in_progress",
+                    "ip_detect",
+                    "completed",
+                    "canceled",
+                    "failed",
+                    "nsfw",
+                    "ip_detected"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "const": "lookup_failed"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "audio",
+                "3d"
+              ]
+            },
+            "model": {
+              "type": "string"
+            },
+            "result_url": {
+              "type": "string"
+            },
+            "thumbnail_url": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "retryable": {
+              "description": "Present for lookup_failed. True means a later jobs_wait call may succeed; false means the lookup failure is permanent.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "index",
+            "job_id",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "summary": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "active": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "total",
+          "completed",
+          "failed",
+          "active",
+          "errors"
+        ],
+        "additionalProperties": false
+      },
+      "all_terminal": {
+        "type": "boolean",
+        "description": "True when every job is terminal or permanently unresolvable, so no further polling is needed."
+      },
+      "timed_out": {
+        "type": "boolean"
+      },
+      "aborted": {
+        "type": "boolean"
+      },
+      "poll_after_seconds": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "jobs",
+      "summary",
+      "all_terminal"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

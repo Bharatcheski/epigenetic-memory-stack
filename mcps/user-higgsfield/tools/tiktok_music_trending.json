@@ -1,0 +1,123 @@
+{
+  "name": "tiktok_music_trending",
+  "description": "List trending commercially licensed tracks from TikTok's Commercial Music Library for the connected account. Show the user a few tracks with their listen links and let them pick; then pass the chosen track's id as music_sound_id to tiktok_publish. Music works for DIRECT_POST only (TikTok drafts don't keep it). There is no keyword search — offer genre/country/date_range filters instead. Read-only.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "Active TikTok account from tiktok_accounts."
+      },
+      "genre": {
+        "description": "TikTok CML genre enum, e.g. ALL, POP, HIP_HOP/RAP, LO-FI, EDM, COUNTRY, K-POP, CHILL_BEATS, EPIC. Default ALL.",
+        "type": "string"
+      },
+      "country_code": {
+        "description": "Region whose trending chart to use, e.g. US. Default US.",
+        "type": "string"
+      },
+      "date_range": {
+        "description": "Popularity window. Default 7DAY.",
+        "type": "string",
+        "enum": [
+          "1DAY",
+          "7DAY",
+          "30DAY",
+          "90DAY"
+        ]
+      },
+      "limit": {
+        "description": "Tracks per page. Default 10.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "offset": {
+        "description": "Page start. Default 0.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "connector_id"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "tracks": {
+        "description": "ALL fetched tracks (≤100) so the widget paginates locally; the text block lists only the current page.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "rank": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            },
+            "artist": {
+              "type": "string"
+            },
+            "duration_sec": {
+              "type": "number"
+            },
+            "preview_url": {
+              "description": "Audio preview link — show it to the user.",
+              "type": "string"
+            },
+            "thumbnail_url": {
+              "description": "Cover art; used by widgets, no need to show in text.",
+              "type": "string"
+            },
+            "song_clip_id": {
+              "type": "string",
+              "description": "Pass as music_sound_id to tiktok_publish."
+            }
+          },
+          "required": [
+            "name",
+            "song_clip_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "total": {
+        "type": "number"
+      },
+      "offset": {
+        "type": "number"
+      },
+      "limit": {
+        "type": "number"
+      },
+      "connector_id": {
+        "description": "Echoed for the widget's pagination calls.",
+        "type": "string"
+      },
+      "genre": {
+        "type": "string"
+      },
+      "country_code": {
+        "type": "string"
+      },
+      "date_range": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

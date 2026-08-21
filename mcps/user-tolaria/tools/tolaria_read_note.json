@@ -1,0 +1,28 @@
+{
+  "name": "tolaria_read_note",
+  "description": "Read a single note by fuzzy title or exact relative path. Returns frontmatter and body. If the title is ambiguous, returns the list of candidates. Read-only.\n\nArgs:\n  - vault\n  - title (string): fuzzy title or exact path ending in .md\n\nReturns: the note's type, relationships, other frontmatter, and full body.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Note title (fuzzy, case-insensitive) or exact relative path ending in .md"
+      }
+    },
+    "required": [
+      "vault",
+      "title"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

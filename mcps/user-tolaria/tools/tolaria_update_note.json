@@ -1,0 +1,76 @@
+{
+  "name": "tolaria_update_note",
+  "description": "Update an existing note: replace its body, add relationship links (merged with existing), set frontmatter fields, and/or remove frontmatter keys. Preserves all other frontmatter. Commits and pushes.\n\nArgs:\n  - vault\n  - title (string): note to update (fuzzy or exact path)\n  - body (string, optional): replaces the body (frontmatter kept)\n  - add_related_to (string[], optional): related_to links to merge in\n  - add_belongs_to (string[], optional): belongs_to links to merge in (validated as hubs)\n  - set_fields (object, optional): frontmatter key/value pairs. Values may be strings, arrays of strings, numbers, or booleans.\n  - unset_fields (string[], optional): frontmatter keys to remove (type/belongs_to/related_to are protected)\n\nReturns: the note path and commit hash. Writes to git.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Note to update (fuzzy title or exact .md path)"
+      },
+      "body": {
+        "type": "string",
+        "description": "If provided, replaces the note body (frontmatter preserved)"
+      },
+      "add_related_to": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Hub titles to add as related_to links (merged with existing)"
+      },
+      "add_belongs_to": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Hub titles to add as belongs_to links (merged with existing)"
+      },
+      "set_fields": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "description": "Frontmatter key/value pairs to set or overwrite. Values may be strings, arrays of strings, numbers, or booleans."
+      },
+      "unset_fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Frontmatter keys to remove. Applied after set_fields. The protected keys 'type', 'belongs_to', and 'related_to' cannot be unset here — change the type via set_fields and clear relationships by leaving them out of subsequent updates."
+      }
+    },
+    "required": [
+      "vault",
+      "title"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

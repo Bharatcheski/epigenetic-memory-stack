@@ -1,0 +1,27 @@
+{
+  "name": "attachments_fetch",
+  "description": "List non-text attachments for a message in one OpenClaw conversation.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session_key": {
+        "type": "string",
+        "minLength": 1
+      },
+      "message_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      }
+    },
+    "required": [
+      "session_key",
+      "message_id"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

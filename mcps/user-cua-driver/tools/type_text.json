@@ -1,0 +1,187 @@
+{
+  "name": "type_text",
+  "description": "Insert text into the target pid via `AXSetAttribute(kAXSelectedText)`. Works for standard Cocoa text fields and text views. No keystrokes are synthesized — special keys (Return / Escape / arrows) go through `press_key` / `hotkey`. For Chromium / Electron inputs that don't implement `kAXSelectedText`, the tool falls back to CGEvent character synthesis automatically when the estimated route stays within the daemon transport budget. Longer synthesized routes are refused before character events and return a safe chunk size; one-call AX insertion remains uncapped.\n\nOptional `element_index` + `window_id` (from the last `get_window_state` snapshot) directs the write to a specific field. Without `element_index`, the write goes to the pid's currently focused element.\n\nWEB CONTENT (Chromium/WebKit/Electron — browser tabs, Slack, VS Code, X's compose box): AXValue is not independent proof that the renderer/DOM observed an AX write or synthesized keystrokes. The driver detects this at the element level (an AXWebArea ancestor) and refuses to trust AXValue-only read-back there — type_text returns effect:\"unverifiable\" + escalation, never a false \"confirmed\" (a browser's own native address bar/toolbar stays trusted). For a browser TAB the reliable path is the `page` tool (drives the DOM via CDP); for an embedded web view use this tool's px form: pass x,y (no element_index) to pixel-click the field then type, in one call. NOTE: a px focus-click won't reliably open+focus a CLOSED control; AX-press to open/activate it first (works in the background), then px-type. Always confirm via the screenshot; if px-background still drops, escalate to delivery_mode:\"foreground\".",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "delay_ms": {
+        "description": "Milliseconds between characters in the CGEvent fallback path. Default 30. Ignored when the AX path succeeds.",
+        "maximum": 200,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "delivery_mode": {
+        "description": "Best-effort-background ladder rung (default \"background\"). \"background\": AX insert, then CGEvent keystrokes if needed — no focus steal; native controls can be confirmed via AXValue read-back, while web-content writes remain effect:\"unverifiable\". \"foreground\": briefly front the window, type, restore the prior frontmost — the explicit last resort for focus-sensitive surfaces (e.g. WhatsApp/Catalyst) where background keystrokes don't land. Re-call with \"foreground\" when a background attempt remains unverifiable and a fresh snapshot shows the text did not appear.",
+        "enum": [
+          "background",
+          "foreground"
+        ],
+        "type": "string"
+      },
+      "element_index": {
+        "description": "Element index from get_window_state. Cua Driver 0.17 requires the matching `snapshot_id` alongside it. Prefer `element_token`, which carries both values.",
+        "type": "integer"
+      },
+      "element_token": {
+        "description": "Opaque per-snapshot element handle from `structuredContent.elements[].element_token`. If element_index, snapshot_id, or window_id are also supplied they must agree. Returns an explicit stale error once a newer snapshot supersedes it.",
+        "type": "string"
+      },
+      "pid": {
+        "description": "Target process ID.",
+        "type": "integer"
+      },
+      "scope": {
+        "default": "window",
+        "description": "Use desktop with no pid/window_id to type into the frontmost application.",
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "description": "Optional session id: declares/uses the agent cursor and per-session state for this run. The same id works over MCP, the CLI, or the raw socket, and follows the run across apps/windows. Omit to run cursor-less.",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "description": "Snapshot handle from get_window_state. Required when targeting by element_index; stale snapshots fail closed.",
+        "pattern": "^s[0-9a-f]{8}$",
+        "type": "string"
+      },
+      "text": {
+        "description": "Text to insert at the target's cursor.",
+        "type": "string"
+      },
+      "window_id": {
+        "description": "CGWindowID. Required when element_index is used. Optional when element_token is supplied (the token carries it).",
+        "type": "integer"
+      },
+      "x": {
+        "description": "Screenshot-pixel X of the field to type into — the element px action form. Pass x,y (no element_index) and the tool pixel-clicks there to establish real renderer focus, then types. Use for Chromium/Electron inputs the AX path can't reach. Read straight off the get_window_state PNG, same convention as click.",
+        "type": "number"
+      },
+      "y": {
+        "description": "Screenshot-pixel Y of the field (see x).",
+        "type": "number"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered_count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "background",
+              "foreground",
+              "not_applicable",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "effect": {
+        "enum": [
+          "confirmed",
+          "partial",
+          "unverifiable",
+          "suspected_noop",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "escalation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "route_unavailable",
+              "delivery_failed",
+              "effect_unconfirmed",
+              "suspected_noop",
+              "permission_required"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "pixel",
+              "foreground",
+              "page",
+              "session"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "evidence": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "value_readback",
+                "window_change"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "route": {
+        "enum": [
+          "accessibility",
+          "synthetic_events",
+          "global_input",
+          "system_api",
+          "dom",
+          "trusted_input"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "effect",
+      "route"
+    ],
+    "additionalProperties": false
+  }
+}

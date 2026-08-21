@@ -1,0 +1,83 @@
+{
+  "name": "set_agent_cursor_theme",
+  "description": "Select an already-installed cursor theme for a session.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "reduced_motion": {
+        "default": "auto",
+        "enum": [
+          "auto",
+          "on",
+          "off"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "type": "string"
+      },
+      "theme_id": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "theme_id"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "type": "string"
+      },
+      "theme": {
+        "properties": {
+          "fallback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "reduced_motion": {
+            "enum": [
+              "auto",
+              "on",
+              "off"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "profile",
+          "reduced_motion",
+          "fallback"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "session",
+      "theme"
+    ],
+    "additionalProperties": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "tolaria_delete_note",
+  "description": "Permanently delete a note from a vault, then commit and push. This is irreversible from the perspective of normal operations — the file is removed from disk and from git history going forward. (Recovery is still possible via git checkout of an earlier commit.)\n\nArgs:\n  - vault\n  - title (string): note to delete (fuzzy or exact path)\n  - confirm (true): must be explicitly set to true as a safety guard\n\nReturns: the deleted note's path and commit hash.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Note to delete (fuzzy title or exact .md path)"
+      },
+      "confirm": {
+        "type": "boolean",
+        "const": true,
+        "description": "Must be explicitly set to true — safety guard against accidental deletion"
+      }
+    },
+    "required": [
+      "vault",
+      "title",
+      "confirm"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "browser_close_all",
+  "description": "Close all active browser sessions and clean up resources",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

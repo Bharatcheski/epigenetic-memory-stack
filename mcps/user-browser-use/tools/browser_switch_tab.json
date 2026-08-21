@@ -1,0 +1,16 @@
+{
+  "name": "browser_switch_tab",
+  "description": "Switch to a different tab",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "tab_id": {
+        "type": "string",
+        "description": "4 Character Tab ID of the tab to switch to"
+      }
+    },
+    "required": [
+      "tab_id"
+    ]
+  }
+}

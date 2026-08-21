@@ -1,0 +1,30 @@
+{
+  "name": "tolaria_get_taxonomy",
+  "description": "Return the live taxonomy of a Tolaria vault: all declared note types and all hub notes (Areas and Projects) that can be relationship targets. Call this before creating notes so the type and belongs_to/related_to targets are valid. Read-only.\n\nArgs:\n  - vault (one of the configured vaults)\n  - response_format ('markdown' | 'json')\n\nReturns: list of valid type names and hub titles (with their type).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "json"
+        ],
+        "default": "markdown"
+      }
+    },
+    "required": [
+      "vault"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

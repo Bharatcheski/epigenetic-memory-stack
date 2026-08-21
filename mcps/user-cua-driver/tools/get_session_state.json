@@ -1,0 +1,78 @@
+{
+  "name": "get_session_state",
+  "description": "Read the live session's capture policy and effective scope.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session"
+    ],
+    "additionalProperties": true
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "capture_scope": {
+        "enum": [
+          "auto",
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "desktop_unlocked": {
+        "type": "boolean"
+      },
+      "effective_scope": {
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "escalation_detail": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "escalation_reason": {
+        "anyOf": [
+          {
+            "enum": [
+              "ax_tree_pixel_mismatch",
+              "background_delivery_failed",
+              "foreground_ineffective",
+              "no_window_target",
+              "other"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "capture_scope",
+      "effective_scope",
+      "desktop_unlocked",
+      "escalation_reason",
+      "escalation_detail"
+    ],
+    "additionalProperties": true
+  }
+}

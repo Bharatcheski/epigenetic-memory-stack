@@ -1,0 +1,58 @@
+{
+  "name": "clipboard_read",
+  "description": "List available system clipboard types and optionally return privacy-sensitive plain text. Clipboard content is never retained in telemetry.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "include_text": {
+        "default": false,
+        "description": "Return plain-text clipboard content in addition to the available types.\nClipboard content is privacy-sensitive and is never retained in telemetry.",
+        "type": "boolean"
+      },
+      "session": {
+        "description": "Optional session id.",
+        "type": "string"
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "content_redacted_from_telemetry": {
+        "type": "boolean"
+      },
+      "privacy_sensitive": {
+        "type": "boolean"
+      },
+      "supported": {
+        "type": "boolean"
+      },
+      "text": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "types": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "supported",
+      "types",
+      "text",
+      "privacy_sensitive",
+      "content_redacted_from_telemetry"
+    ],
+    "additionalProperties": true
+  }
+}

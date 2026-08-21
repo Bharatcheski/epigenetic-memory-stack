@@ -1,0 +1,222 @@
+---
+description: ClinePass pricing, 11 included models, quota and fee caveats, BYOK differences, privacy risks, and whether it suits frequent Cline users.
+title: ClinePass Review: Pricing, Models, Limits, and Whether It Is Worth It - Kingy AI
+image: https://kingy.ai/wp-content/uploads/2026/06/clinepass-featured-official-model-list-final.jpg
+---
+
+ 
+
+![ClinePass page listing 11 included open-weight coding models in July 2026](https://kingy.ai/wp-content/uploads/2026/06/clinepass-featured-official-model-list-final-1024x576.jpg)
+
+**Updated July 29, 2026.** Pricing, models, limits, cancellation terms, and data-handling statements were checked against Cline’s current product page, documentation, Terms of Service, and Privacy Notice.
+
+**Testing disclosure:** Kingy.ai did not purchase or benchmark ClinePass for this source-based review. The verdict is based on Cline’s current public disclosures.
+
+## What is ClinePass?
+
+ClinePass is an optional subscription provider inside Cline. It gives subscribers access to a curated set of open-weight coding models in Cline’s IDE extensions and command-line interface. The same model IDs can also be called through Cline’s OpenAI-compatible API.
+
+Kingy Launch Brief
+
+Get source-checked AI launches and a clear try, watch or skip verdict. Choose the subjects you want to follow in Beehiiv.
+
+[Join the Brief](https://kingy.ai/brief/?utm%5Fsource=kingy.ai&utm%5Fmedium=website&utm%5Fcampaign=kingy%5Flaunch%5Fbrief&utm%5Fcontent=article%5Fcontext) 
+
+It is separate from Cline’s pay-as-you-go usage-billing provider, bring-your-own-key (BYOK) connections, and local models. Subscribing does not remove those other options.
+
+## The short verdict
+
+ClinePass is easiest to justify for frequent Cline users who want several models in the current bundle and accept undisclosed quota caps. The published subscription price is modest, and one Cline account replaces separate setup with each included model provider.
+
+The main reservation is predictability. Cline discloses rolling five-hour, weekly, and monthly limits, but not the numerical allowance for any window. Its claim of two to five times the usage available at standard API rates is a vendor comparison, not a capacity guarantee or an independent Kingy.ai benchmark.
+
+It is a weaker fit for light users who prefer to pay only for the inference they use, teams that need direct provider terms, or anyone who must know exact capacity before buying. The clearest uses are comparing included models, routine repository work, and small API experiments after quota and data checks.
+
+### Who should consider it — and who should skip it
+
+The strongest case is an existing Cline user who already recognizes several names in the included lineup. For that person, the subscription reduces provider setup and keeps model switching inside one familiar agent. It may also make a controlled comparison easier because the Cline workflow stays constant while the selected model changes.
+
+A buyer who wants only one model should be more cautious. Model access can change, and the public quota does not promise a fixed amount of work. The same caution applies to a team whose coding sessions are long, tool-heavy, or difficult to pause when a limit is reached.
+
+Skip the plan, at least initially, if your workload is infrequent, your required model is outside the bundle, or procurement needs a direct agreement with the underlying provider. Also skip it for sensitive repositories until the data route and the selected provider’s policy have been approved. Cline usage billing, BYOK, and local models remain available, so this is a provider choice rather than a decision about whether to use Cline at all.
+
+## ClinePass pricing, fees, renewal, and cancellation
+
+Cline’s [ClinePass documentation](https://docs.cline.bot/getting-started/clinepass) lists the standard price as **$9.99 per month**. When checked on July 29, the [ClinePass product page](https://cline.bot/cline-pass) advertised a limited-time **$4.99 first month**, followed by $9.99 per month.
+
+That product page also says an additional processing fee may apply. Cline does not publish the amount or formula on the page. Its [Terms of Service](https://cline.bot/tos) say applicable taxes are additional and subscriptions renew automatically until cancelled.
+
+| Pricing question | Official disclosure at this check |
+| ------------------------- | ------------------------------------------------------------------------ |
+| Standard subscription | $9.99 per month |
+| Product-page promotion | $4.99 for the first month, then $9.99 per month |
+| Processing fee | May apply; no public amount is stated |
+| Taxes | Applicable taxes are additional under Cline’s Terms |
+| Renewal | Automatic until cancelled |
+| Cancellation | Cancel before the next term in account settings or through Cline support |
+| Access after cancellation | Continues through the current paid term |
+| Refunds | Generally unavailable unless required by law or granted by Cline |
+
+Promotions and eligibility can change. Confirm the first charge, recurring price, fee, tax, currency, and renewal date at checkout.
+
+## Which models are included?
+
+Cline’s current [ClinePass guide](https://docs.cline.bot/getting-started/clinepass) and [model directory](https://cline.bot/models) listed the following 11 models on July 29\. The descriptions summarize Cline’s positioning; they are not Kingy.ai performance findings.
+
+| Model lab | Included model | ClinePass model ID | Cline’s stated fit |
+| ----------- | ----------------- | ---------------------------- | ------------------ |
+| Z.ai | GLM-5.2 | cline-pass/glm-5.2 | Deep reasoning |
+| Moonshot AI | Kimi K3 | cline-pass/kimi-k3 | Agentic coding |
+| Moonshot AI | Kimi K2.7 Code | cline-pass/kimi-k2.7-code | Coding tasks |
+| Moonshot AI | Kimi K2.6 | cline-pass/kimi-k2.6 | Agent workflows |
+| DeepSeek | DeepSeek V4 Pro | cline-pass/deepseek-v4-pro | Large changes |
+| DeepSeek | DeepSeek V4 Flash | cline-pass/deepseek-v4-flash | Fast iteration |
+| MiniMax | MiniMax M3 | cline-pass/minimax-m3 | General coding |
+| MiMo | MiMo-V2.5 Pro | cline-pass/mimo-v2.5-pro | Pro workloads |
+| MiMo | MiMo-V2.5 | cline-pass/mimo-v2.5 | Efficient edits |
+| Qwen | Qwen3.7 Max | cline-pass/qwen3.7-max | Heavy workloads |
+| Qwen | Qwen3.7 Plus | cline-pass/qwen3.7-plus | Balanced coding |
+
+The lineup is curated, not exhaustive, and can change. Confirm that any model central to your decision still appears in the live selector before subscribing.
+
+## ClinePass vs Cline usage billing vs BYOK
+
+Cline offers several ways to authorize and pay for inference. Its pay-as-you-go option is called **Cline (usage-billing)** in current documentation and is also referred to as the Cline Provider in some product copy.
+
+| Option | Billing | Model choice | Limits and control | Best fit |
+| ----------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------ |
+| **ClinePass** | Standard $9.99 recurring monthly price; promotions, fees, and taxes can change the checkout total | Curated open-weight bundle | Five-hour, weekly, and monthly quota windows; exact caps are not public | Frequent use of included models |
+| **Cline usage billing** | Cline credits used on a pay-as-you-go basis | Broader catalog | Usage draws down the credit balance | Irregular use or broader model choice |
+| **BYOK** | Pay the chosen provider directly | Models available through that provider and supported by Cline | Provider pricing, quotas, and terms | Existing provider customers or direct provider control |
+| **Local model** | No external inference bill; hardware and electricity are yours | Models supported by a local runtime | Capacity depends on local hardware | Workloads prioritizing local control |
+
+The [authorization guide](https://docs.cline.bot/getting-started/authorizing-with-cline) explains these provider paths. Existing Cline users should compare ClinePass with Cline usage billing and BYOK before changing their editor or agent workflow.
+
+## How the limits work
+
+ClinePass is quota-based, not unlimited. The public documentation identifies three simultaneous controls:
+
+1. a rolling five-hour usage window;
+2. a weekly usage window;
+3. a monthly usage window.
+
+Cline does not publish the numerical allowance for any of them. It also does not provide a guaranteed number of prompts, coding tasks, tokens, agent runs, or hours.
+
+Cline publishes model-specific reference token prices and says they help explain how usage is measured against the subscription quota. Subscribers are not billed those individual reference prices for ClinePass requests. Because reference rates differ by model and Cline does not publish the complete quota formula, readers should not derive a token allowance from the table.
+
+Cline says the plan provides two to five times the usage available at standard API rates on included models. The comparison baseline and per-model calculation are not fully disclosed. Public documentation also does not state the reset timezone, whether unused capacity rolls over, or precisely what happens at each limit. Cline also does not say whether limits vary by account, promotion, region, or abuse controls.
+
+The dashboard therefore matters more than the number of prompts sent. Agentic coding requests can read files, invoke tools, produce long outputs, and repeat steps before one user task finishes. Two tasks that look similar in the interface may consume different amounts of quota because the model, context, cache use, and generated output differ. Cline’s public material does not provide enough information to forecast those differences before subscribing.
+
+Before relying on the plan for production work, run representative, non-sensitive tasks and record:
+
+* the model and task;
+* dashboard consumption before and after the task;
+* which limit window becomes restrictive.
+
+These measurements help you judge whether the plan’s actual allowance fits your workload.
+
+## How to set up ClinePass
+
+For Cline’s IDE extension:
+
+1. Create or sign in to a Cline account and subscribe.
+2. Open Cline settings and set **API Provider** to **ClinePass**.
+3. Complete sign-in, select an included model, and start a task.
+4. Monitor usage in the Cline dashboard.
+
+For the CLI, install Cline, open `/settings`, select ClinePass, sign in, and choose an included model. Cline’s product page and ClinePass documentation contain the current setup path.
+
+### Using the models through an API
+
+ClinePass models are also available through Cline’s [OpenAI-compatible API](https://docs.cline.bot/api/getting-started). Create a Cline API key under **Settings → API Keys**, store it in an environment variable or secrets manager, configure Cline’s endpoint, and use a full model ID such as `cline-pass/qwen3.7-max`.
+
+Another coding agent may work if it supports a custom OpenAI-compatible endpoint, Bearer API key, and ClinePass model slug. Cline does not publish a compatibility matrix for every third-party agent.
+
+The public docs do not say whether external API calls share the same allowance or use a separate one. Verify the behavior in the dashboard with a small, non-production request before connecting an automation.
+
+## Privacy and material risks
+
+The subscription’s low entry price does not remove several practical risks:
+
+* **Quota opacity:** Public numeric caps are undisclosed, so capacity is hard to predict before purchase.
+* **Changing lineup:** Cline curates the bundle and can add or remove models.
+* **Unverified performance:** This source-based review does not establish model quality. Cline’s positioning and usage claims were not independently tested on a Kingy.ai repository or workflow.
+
+Cline markets ClinePass as stable and reliable access, but its public terms do not provide an uptime or uninterrupted-access guarantee.
+
+The data path also deserves attention. Cline’s [Privacy Notice](https://cline.bot/privacy) says that when users rely on access provided by Cline, Cline collects submitted user content to facilitate requests and transmits it to third-party model providers. That content can include prompts, files, code snippets, and related material.
+
+Cline warns that an upstream provider may use content for training unless an available opt-out is used. The reviewed public pages do not provide a ClinePass-wide no-training or zero-retention promise, or a model-by-model retention table.
+
+Cline’s Terms say users retain ownership of their content as between themselves and Cline. The service still needs rights to process and transmit that content to operate the product, and the selected provider’s terms can apply after transmission.
+
+BYOK creates a different relationship. Cline says that when users provide their own keys and route calls through infrastructure they control, Cline does not receive or store their model input, output, or underlying code. The model provider still processes those requests, and extension telemetry is a separate consideration.
+
+Do not assume ClinePass is a local-only privacy path. Teams handling confidential code, secrets, regulated data, or client material should review the selected provider’s policy and their own requirements before use.
+
+## Frequently asked questions
+
+### Is ClinePass worth it?
+
+It can be worth considering for a frequent Cline user who wants several models in the current bundle and accepts undisclosed quota caps. Light users and buyers who need predictable capacity should compare usage billing or BYOK first.
+
+### How much does ClinePass cost?
+
+The documented standard price is $9.99 per month. On July 29, Cline’s product page advertised $4.99 for the first month and warned that a processing fee may apply. Confirm the first charge and renewal terms at checkout.
+
+### What models does it include?
+
+At this check, the bundle contained 11 models from Z.ai, Moonshot AI, DeepSeek, MiniMax, MiMo, and Qwen. The dated table above gives the exact model IDs; confirm the live selector because the lineup can change.
+
+### What does the two-to-five-times usage claim mean?
+
+It is Cline’s comparison with usage at standard API rates. Because Cline does not publish numerical caps or the full quota formula, it cannot be converted into a guaranteed number of prompts or agent runs.
+
+### How does ClinePass differ from usage billing and BYOK?
+
+ClinePass is a monthly subscription for a curated bundle. Cline usage billing draws down credits on a pay-as-you-go basis, while BYOK uses a provider account and billing relationship that you manage directly.
+
+### Can I use ClinePass outside Cline or cancel it?
+
+You can call the included models through Cline’s OpenAI-compatible API from compatible software. Cline says you can cancel before renewal and retain access through the current paid term; unused time is generally not refunded.
+
+## Kingy’s decision rule
+
+This is an editorial rule of thumb, not a Cline guarantee. Consider subscribing only if:
+
+1. at least two models in the current lineup are models you genuinely plan to use;
+2. you expect enough regular use to prefer a subscription over usage billing;
+3. you can test the five-hour, weekly, and monthly limits before depending on the plan for production work.
+
+Choose Cline usage billing or BYOK instead when broader model choice, pay-as-you-go billing, direct provider terms, or data-path control matters more than a monthly bundle.
+
+For the first week, use a non-sensitive repository, record dashboard consumption around representative tasks, and cancel before renewal if the quota or lineup does not fit.
+
+## Official sources checked
+
+* [ClinePass product page](https://cline.bot/cline-pass)
+* [ClinePass documentation](https://docs.cline.bot/getting-started/clinepass)
+* [Cline model directory](https://cline.bot/models)
+* [Cline authorization documentation](https://docs.cline.bot/getting-started/authorizing-with-cline)
+* [Cline usage-billing documentation](https://docs.cline.bot/getting-started/cline-provider)
+* [Cline API getting-started guide](https://docs.cline.bot/api/getting-started)
+* [Cline API authentication](https://docs.cline.bot/api/authentication)
+* [Cline Terms of Service](https://cline.bot/tos)
+* [Cline Privacy Notice](https://cline.bot/privacy)
+
+**Keep exploring:** browse all [AI Launch Tracker editorial coverage](https://kingy.ai/ai-launches/coverage/) or search the complete [AI launch database](https://kingy.ai/ai-launches/).
+
+Kingy Launch Brief
+
+## Put the week’s verified AI launches in your inbox.
+
+Get a source-checked briefing on consequential AI launches, with a clear try, watch or skip verdict. Beehiiv will ask you to confirm your address, then you can choose the subjects you want to follow.
+
+Free · Choose your subjects · Double opt-in · Unsubscribe anytime
+
+**Creator distribution** [Overview](https://kingy.ai/sponsor-kingy-ai/) [Request creator-distribution fit review](https://kingy.ai/sponsor-fit-review/) [Campaign Evidence](https://kingy.ai/clients/) [Media Kit](https://kingy.ai/media-kit/) [ROI Calculator](https://kingy.ai/ai-sponsored-video-roi-calculator/) [Launch Distribution](https://kingy.ai/sponsor-ai-launch-campaign/) [Editorial & Sponsorship Standards](https://kingy.ai/editorial-sponsorship-standards/) [Contact](https://kingy.ai/contact/)
+
+```json
+{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#article","isPartOf":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/"},"author":{"name":"Curtis Pyke","@id":"https:\/\/kingy.ai\/#\/schema\/person\/1ac76991f90b8288b47a61f3c798f8bb"},"headline":"ClinePass Review: Pricing, Models, Limits, and Whether It Is Worth It","datePublished":"2026-06-29T19:00:00+00:00","dateModified":"2026-07-29T22:12:20+00:00","mainEntityOfPage":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/"},"wordCount":2091,"commentCount":0,"publisher":{"@id":"https:\/\/kingy.ai\/#organization"},"image":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#primaryimage"},"thumbnailUrl":"https:\/\/kingy.ai\/wp-content\/uploads\/2026\/06\/clinepass-featured-official-model-list-final.jpg","articleSection":["AI Launch Tracker","AI News"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https:\/\/kingy.ai\/news\/clinepass-guide\/#respond"]}]},{"@type":"WebPage","@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/","url":"https:\/\/kingy.ai\/news\/clinepass-guide\/","name":"ClinePass Review: Pricing, Models, Limits, and Whether It Is Worth It - Kingy AI","isPartOf":{"@id":"https:\/\/kingy.ai\/#website"},"primaryImageOfPage":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#primaryimage"},"image":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#primaryimage"},"thumbnailUrl":"https:\/\/kingy.ai\/wp-content\/uploads\/2026\/06\/clinepass-featured-official-model-list-final.jpg","datePublished":"2026-06-29T19:00:00+00:00","dateModified":"2026-07-29T22:12:20+00:00","description":"ClinePass pricing, 11 included models, quota and fee caveats, BYOK differences, privacy risks, and whether it suits frequent Cline users.","breadcrumb":{"@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/kingy.ai\/news\/clinepass-guide\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#primaryimage","url":"https:\/\/kingy.ai\/wp-content\/uploads\/2026\/06\/clinepass-featured-official-model-list-final.jpg","contentUrl":"https:\/\/kingy.ai\/wp-content\/uploads\/2026\/06\/clinepass-featured-official-model-list-final.jpg","width":1527,"height":859,"caption":"Cline’s ClinePass model list, captured July 29, 2026. Model availability and capability labels are Cline’s descriptions, not independent Kingy.ai performance findings."},{"@type":"BreadcrumbList","@id":"https:\/\/kingy.ai\/news\/clinepass-guide\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/kingy.ai\/"},{"@type":"ListItem","position":2,"name":"ClinePass Review: Pricing, Models, Limits, and Whether It Is Worth It"}]},{"@type":"WebSite","@id":"https:\/\/kingy.ai\/#website","url":"https:\/\/kingy.ai\/","name":"Kingy AI","description":"Verified launch intelligence and creator distribution for AI products.","publisher":{"@id":"https:\/\/kingy.ai\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/kingy.ai\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/kingy.ai\/#organization","name":"Kingy AI","url":"https:\/\/kingy.ai\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/kingy.ai\/#\/schema\/logo\/image\/","url":"https:\/\/kingy.ai\/wp-content\/uploads\/2024\/08\/cropped-512.png","contentUrl":"https:\/\/kingy.ai\/wp-content\/uploads\/2024\/08\/cropped-512.png","width":512,"height":512,"caption":"Kingy AI"},"image":{"@id":"https:\/\/kingy.ai\/#\/schema\/logo\/image\/"}},{"@type":"Person","@id":"https:\/\/kingy.ai\/#\/schema\/person\/1ac76991f90b8288b47a61f3c798f8bb","name":"Curtis Pyke","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/secure.gravatar.com\/avatar\/5f230cfaa3690706f55751a135f97a780b5be15d6b774a5815916cf70c887b35?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/5f230cfaa3690706f55751a135f97a780b5be15d6b774a5815916cf70c887b35?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/5f230cfaa3690706f55751a135f97a780b5be15d6b774a5815916cf70c887b35?s=96&d=mm&r=g","caption":"Curtis Pyke"},"description":"A.I. enthusiast with multiple certificates and accreditations from Deep Learning AI, Coursera, and more. I am interested in machine learning, LLM's, and all things AI.","sameAs":["https:\/\/kingy.ai","https:\/\/www.linkedin.com\/in\/curtis-pyke-4b52a420\/","https:\/\/www.youtube.com\/@kingy-ai"],"url":"https:\/\/kingy.ai\/author\/admin\/"}]}
+```

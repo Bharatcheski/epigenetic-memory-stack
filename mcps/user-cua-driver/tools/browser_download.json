@@ -1,0 +1,37 @@
+{
+  "name": "browser_download",
+  "description": "Trigger one download through an exact live browser ref and save it inside an explicitly approved directory. Requires MCP-host destructive-tool approval, refuses ambiguous or stale capabilities, and never returns the source URL, filename, or destination path.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "destination_root": {
+        "description": "Absolute, existing, canonical directory approved to receive the download.",
+        "type": "string"
+      },
+      "ref": {
+        "description": "Live page ref whose activation initiates the download.",
+        "type": "string"
+      },
+      "session": {
+        "description": "Explicit caller session owning the browser capabilities.",
+        "type": "string"
+      },
+      "tab_id": {
+        "description": "Opaque exact tab id from get_browser_state.",
+        "type": "string"
+      },
+      "target_id": {
+        "description": "Opaque exact browser target id from get_browser_state.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "target_id",
+      "tab_id",
+      "ref",
+      "destination_root"
+    ],
+    "additionalProperties": true
+  }
+}

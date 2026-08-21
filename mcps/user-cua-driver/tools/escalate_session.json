@@ -1,0 +1,94 @@
+{
+  "name": "escalate_session",
+  "description": "Unlock the desktop phase of an auto capture-scope session after the window action ladder has been exhausted and verified. Escalation is permanent for that session and disables window-scoped tools. To recover window scope, call end_session, then start_session with a new session id.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "detail": {
+        "description": "Optional bounded diagnostic detail. Never use secrets or page content.",
+        "maxLength": 200,
+        "type": "string"
+      },
+      "reason": {
+        "enum": [
+          "ax_tree_pixel_mismatch",
+          "background_delivery_failed",
+          "foreground_ineffective",
+          "no_window_target",
+          "other"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "reason"
+    ],
+    "additionalProperties": true
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "capture_scope": {
+        "enum": [
+          "auto",
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "desktop_unlocked": {
+        "type": "boolean"
+      },
+      "effective_scope": {
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "escalation_detail": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "escalation_reason": {
+        "anyOf": [
+          {
+            "enum": [
+              "ax_tree_pixel_mismatch",
+              "background_delivery_failed",
+              "foreground_ineffective",
+              "no_window_target",
+              "other"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "capture_scope",
+      "effective_scope",
+      "desktop_unlocked",
+      "escalation_reason",
+      "escalation_detail"
+    ],
+    "additionalProperties": true
+  }
+}

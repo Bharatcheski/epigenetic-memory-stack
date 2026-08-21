@@ -1,0 +1,66 @@
+{
+  "name": "get_desktop_state",
+  "description": "Capture a full-display vision screenshot in true screen pixels (no downscale), for scope=\"desktop\" GUI loops where the agent then drives click(x,y, scope=\"desktop\") with no pid/window_id. Returns the PNG at native display resolution plus the true screen size and backing scale factor so screen-absolute pixel picks land exactly. Vision-only: no AX tree walk.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "screenshot_out_file": {
+        "description": "Write PNG here instead of base64.",
+        "type": "string"
+      },
+      "session": {
+        "description": "Optional session id.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "display": {
+        "type": "string"
+      },
+      "platform": {
+        "enum": [
+          "macos",
+          "linux",
+          "windows"
+        ],
+        "type": "string"
+      },
+      "scale_factor": {
+        "type": "number"
+      },
+      "screen_height": {
+        "type": "integer"
+      },
+      "screen_width": {
+        "type": "integer"
+      },
+      "screenshot_file_path": {
+        "type": "string"
+      },
+      "screenshot_height": {
+        "type": "integer"
+      },
+      "screenshot_mime_type": {
+        "const": "image/png"
+      },
+      "screenshot_width": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "platform",
+      "display",
+      "screenshot_width",
+      "screenshot_height",
+      "screen_width",
+      "screen_height",
+      "scale_factor",
+      "screenshot_mime_type"
+    ],
+    "additionalProperties": true
+  }
+}

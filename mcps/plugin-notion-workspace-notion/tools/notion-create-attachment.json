@@ -1,0 +1,43 @@
+{
+  "name": "notion-create-attachment",
+  "description": "Create an attachment and upload it to Notion.\n\nProvide exactly one source:\n- content for small UTF-8 text artifacts such as HTML, Markdown, plain text, CSV, JSON, XML, CSS, YAML, TSV, calendar, GPX, or SVG files.\n- source_url for a file available at a direct, publicly reachable HTTPS URL. This supports binary files and temporary signed download URLs. Notion performs a metadata-only HEAD request when supported, followed by the GET request that downloads the file. The URL must not redirect, require cookies or request headers, or resolve to a private network address.\n- source_file_id for a file this integration already uploaded. When create_file_upload is available, use it for local files so the upload is created by this same MCP integration; otherwise use ntn files create or the Notion File Upload API with this integration's token. Nothing is re-sent or re-downloaded. The upload must have a status of uploaded and must have been created by this exact integration; an upload made with a different token is not visible here.\n\n\nFor content and source_url, the filename must use a supported extension, and the optional content_type is a MIME type that must agree with the filename; omit it to infer the type from the extension. source_file_id takes neither, because the stored upload already carries both. Inline content is limited to 200 KiB after UTF-8 encoding. URL downloads must complete within one minute and are limited to 5 MiB for free workspaces and 50 MiB for paid workspaces. For local files, use create_file_upload when available. For larger files, URLs that redirect, or authenticated downloads requiring headers, upload through the Notion File Upload API with this integration's token and pass source_file_id.\n\nThe response includes a markdown_source value. To place the uploaded file on a page, pass that source to create-pages or update-page. To attach it to a comment, include suggested_markdown on a separate line in create-comment markdown. Unattached uploads remain temporary and are deleted once they expire: content and source_url open a fresh one-hour window, while source_file_id keeps the window that opened when the file was first uploaded, so place that source promptly and upload the file again if it has already expired. \"HTML\", \"HTML block\", \"HTML artifact\", and \"HTML embed\" all mean an HTML file placed with <embed src=\"file-upload://...\"> so Notion renders the sandboxed preview. Never place HTML in a code block or file block. Use <file src=\"file-upload://...\"> for other files.\n\n<examples>\n1. Create an HTML artifact: {\"filename\":\"report.html\",\"content\":\"<!doctype html><html><body><h1>Report</h1></body></html>\"}\n2. Create Markdown with an explicit MIME type: {\"filename\":\"notes.md\",\"content_type\":\"text/markdown\",\"content\":\"# Notes\n\nHello\"}\n3. Import a PDF from a signed URL: {\"filename\":\"report.pdf\",\"source_url\":\"https://storage.example.com/report.pdf?signature=...\"}\n4. Reference a file already uploaded by this integration: {\"source_file_id\":\"1e2f3a4b-5c6d-7e8f-9a0b-1c2d3e4f5a6b\"}\n</examples>",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "filename": {
+        "description": "The filename to create in Notion, including a supported extension such as .html, .md, .pdf, or .png. Required with content and source_url. Omit it with source_file_id; the stored upload already carries a filename.",
+        "type": "string",
+        "minLength": 1
+      },
+      "content_type": {
+        "description": "Optional MIME type, such as text/html or application/pdf. It must match the filename extension; omit it to infer the type from the filename. Omit it with source_file_id; the stored upload already carries a content type.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "content": {
+        "description": "The complete UTF-8 text content of the file. Maximum 200 KiB after UTF-8 encoding. Requires filename.",
+        "type": "string",
+        "maxLength": 204800
+      },
+      "source_url": {
+        "description": "A direct, publicly reachable HTTPS URL from which Notion can download the file within one minute. Redirects, private network addresses, custom request headers, and cookies are not supported. Requires filename.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      },
+      "source_file_id": {
+        "description": "The ID of a file upload this exact integration already created, using create_file_upload when available or the Notion File Upload API with this integration's token. Its status must be uploaded.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 36
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": {}
+  },
+  "plugin": "notion-workspace",
+  "marketplace": "cursor-public",
+  "pluginId": "404",
+  "marketplaceId": "34"
+}

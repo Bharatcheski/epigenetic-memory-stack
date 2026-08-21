@@ -1,0 +1,17 @@
+{
+  "name": "conversation_get",
+  "description": "Get one OpenClaw conversation by session key.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session_key": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "session_key"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

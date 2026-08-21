@@ -1,0 +1,94 @@
+{
+  "name": "apps_search",
+  "description": "Search Higgsfield Marketplace apps callable through MCP. Returns each app's id, name, and the actions it exposes. Flow: apps_search to find an app → apps_describe(app_id, action) to get an action's argument schema + manifest_revision → apps_invoke to run it. Read-only; does not call any app.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "description": "Case-insensitive substring over app name/description. Omit to list all.",
+        "type": "string"
+      },
+      "cursor": {
+        "description": "Opaque pagination cursor from a previous next_cursor.",
+        "type": "string"
+      },
+      "limit": {
+        "description": "Max results (default 20).",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "app_id": {
+              "type": "string",
+              "description": "The app's UUID — pass to apps_describe / apps_invoke."
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Action names this app exposes."
+            },
+            "manifest_revision": {
+              "type": "string",
+              "description": "Required by apps_invoke; guards against a changed contract."
+            }
+          },
+          "required": [
+            "app_id",
+            "name",
+            "actions",
+            "manifest_revision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_cursor": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "has_more": {
+        "type": "boolean"
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

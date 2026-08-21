@@ -1,0 +1,192 @@
+{
+  "name": "browser_pointer",
+  "description": "Perform hover, right-click, double-click, scroll, or drag in an exactly-bound browser tab. Semantic refs must declare pointer for hover, right-click, double-click, and drag; scroll accepts a scroll or pointer capability. The trusted route uses CDP Input events and refuses if standalone background posture cannot be preserved. The explicit dom_event route requires a page ref and synthesizes full-background DOM events. Never activates or brings a tab to the foreground.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "enum": [
+          "hover",
+          "right_click",
+          "double_click",
+          "scroll",
+          "drag"
+        ],
+        "type": "string"
+      },
+      "delta_x": {
+        "description": "Horizontal scroll delta in CSS pixels.",
+        "type": "number"
+      },
+      "delta_y": {
+        "description": "Vertical scroll delta in CSS pixels.",
+        "type": "number"
+      },
+      "destination_ref": {
+        "description": "Drag destination page ref in the exact same frame.",
+        "type": "string"
+      },
+      "input_route": {
+        "default": "trusted",
+        "enum": [
+          "trusted",
+          "dom_event"
+        ],
+        "type": "string"
+      },
+      "ref": {
+        "description": "Origin page ref. Alternative to x/y.",
+        "type": "string"
+      },
+      "session": {
+        "description": "Explicit caller session owning the browser capabilities.",
+        "type": "string"
+      },
+      "tab_id": {
+        "description": "Opaque tab id minted by get_browser_state.",
+        "type": "string"
+      },
+      "target_id": {
+        "description": "Opaque target id minted by get_browser_state.",
+        "type": "string"
+      },
+      "to_x": {
+        "description": "Drag destination viewport x in CSS pixels.",
+        "type": "number"
+      },
+      "to_y": {
+        "description": "Drag destination viewport y in CSS pixels.",
+        "type": "number"
+      },
+      "x": {
+        "description": "Origin viewport x in CSS pixels.",
+        "type": "number"
+      },
+      "y": {
+        "description": "Origin viewport y in CSS pixels.",
+        "type": "number"
+      }
+    },
+    "required": [
+      "target_id",
+      "tab_id",
+      "session",
+      "action"
+    ],
+    "additionalProperties": true
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered_count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "background",
+              "foreground",
+              "not_applicable",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "effect": {
+        "enum": [
+          "confirmed",
+          "partial",
+          "unverifiable",
+          "suspected_noop",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "escalation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "route_unavailable",
+              "delivery_failed",
+              "effect_unconfirmed",
+              "suspected_noop",
+              "permission_required"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "pixel",
+              "foreground",
+              "page",
+              "session"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "evidence": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "value_readback",
+                "window_change"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "route": {
+        "enum": [
+          "accessibility",
+          "synthetic_events",
+          "global_input",
+          "system_api",
+          "dom",
+          "trusted_input"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "effect",
+      "route"
+    ],
+    "additionalProperties": false
+  }
+}

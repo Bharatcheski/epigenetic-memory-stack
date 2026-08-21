@@ -1,0 +1,57 @@
+{
+  "name": "tolaria_create_note",
+  "description": "Create a new note with validated type and relationships, then commit and push. The type must be a declared type (see tolaria_get_taxonomy) and any belongs_to target must be an existing hub. Frontmatter is assembled automatically with correct Tolaria syntax.\n\nArgs:\n  - vault\n  - type (string): a valid declared type\n  - title (string): becomes the H1 and filename\n  - body (string, optional): markdown body\n  - belongs_to (string[], optional): project/area hub titles (validated)\n  - related_to (string[], optional): subject hub titles\n  - folder (string, optional): subfolder under vault root\n\nReturns: the created note's path and the commit hash. Writes to git.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Note type — must be a valid declared type (see get_taxonomy)"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Note title; becomes the H1 and the filename"
+      },
+      "body": {
+        "type": "string",
+        "default": "",
+        "description": "Markdown body content (without frontmatter or H1)"
+      },
+      "belongs_to": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Hub titles this note is part of (project membership). Must be existing hubs."
+      },
+      "related_to": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Hub titles this note relates to (subject association)"
+      },
+      "folder": {
+        "type": "string",
+        "description": "Optional folder (relative to vault root) to place the file in"
+      }
+    },
+    "required": [
+      "vault",
+      "type",
+      "title"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

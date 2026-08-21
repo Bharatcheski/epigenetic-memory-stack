@@ -1,0 +1,54 @@
+{
+  "name": "notion-update-folder",
+  "description": "Update an existing Notion Folder with an explicit Folder operation.\n\n- Use add_files with file upload IDs returned by the upload tools.\n- Fetch the Folder first, then use remove_files with the exact file URLs from that fetch result.\n- Use add_subfolder to create and insert a new nested Folder.\n\n\nUse exactly one command shape; do not mix their arguments:\n- {\"command\":\"add_files\",\"file_upload_ids\":[\"...\"]}\n- {\"command\":\"remove_files\",\"file_urls\":[\"...\"]}\n- {\"command\":\"add_subfolder\",\"title\":\"...\"}\n\n\nThe Folder ID may be provided with or without dashes.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "type": "string",
+        "description": "The ID of the Folder to update."
+      },
+      "command": {
+        "type": "string",
+        "enum": [
+          "add_files",
+          "remove_files",
+          "add_subfolder"
+        ],
+        "description": "The Folder update to apply."
+      },
+      "file_upload_ids": {
+        "description": "Required for add_files. One or more file upload IDs returned by the file upload tools.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "file_urls": {
+        "description": "Required for remove_files. The exact file URLs shown in the Folder's latest fetch output.",
+        "minItems": 1,
+        "maxItems": 100,
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "description": "Required for add_subfolder. The new Folder's title.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "folder_id",
+      "command"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  },
+  "plugin": "notion-workspace",
+  "marketplace": "cursor-public",
+  "pluginId": "404",
+  "marketplaceId": "34"
+}

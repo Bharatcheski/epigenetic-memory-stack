@@ -1,0 +1,41 @@
+{
+  "name": "tiktok_connect",
+  "description": "Start connecting the user's TikTok account. Returns an authorize_url — show it to the user as a link; they open it in a browser, approve access on TikTok, and land on a confirmation page. Afterwards call tiktok_accounts to verify the account became `active`. The URL expires in ~10 minutes. If an account already exists in `error` status, use tiktok_reconnect instead.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "description": "Only when connecting a SECOND account: a distinct label, e.g. \"tiktok-brand\". Default \"tiktok\".",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string"
+      },
+      "authorize_url": {
+        "description": "Show this URL to the user as a clickable link.",
+        "type": "string"
+      },
+      "expires_at": {
+        "description": "The authorize URL is valid until this time (~10 minutes).",
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

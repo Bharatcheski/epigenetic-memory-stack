@@ -1,0 +1,18 @@
+---
+pid: 4987
+cwd: "/Users/preetijhawar/Desktop/master toolkit"
+command: "cd \"/Users/preetijhawar/Desktop/Grok-Agent/tolaria-mcp\" && git remote -v 2>&1; cd \"/Users/preetijhawar/Desktop/master toolkit\" && git status 2>&1 | head -5"
+title: "Check tolaria-mcp and master toolkit git status"
+status: succeeded
+started_at: 2026-08-13T08:12:02.106Z
+running_for_ms: 1139475  
+---
+origin	https://github.com/scharf-black/tolaria-mcp.git (fetch)
+origin	https://github.com/scharf-black/tolaria-mcp.git (push)
+fatal: not a git repository (or any of the parent directories): .git
+
+---
+exit_code: 0
+elapsed_ms: 1139475
+ended_at: 2026-08-13T08:31:01.581Z
+---

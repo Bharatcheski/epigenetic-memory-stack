@@ -1,0 +1,74 @@
+{
+  "name": "apps_invoke",
+  "description": "Run one described action on a Marketplace app AS the current user. First call apps_describe(app_id, action) to get the exact `arguments` schema and the `manifest_revision`, then pass them here. Long-running actions return { id, status: \"queued\" }. If a widget is visible, it polls the status action automatically — do not re-invoke get_* as a follow-up poll. In text-only clients, poll by invoking the app's status action (e.g. get_render) until status is completed/failed. The action's own annotations (from apps_describe) indicate cost/side-effects; confirm with the user before an expensive or destructive action.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "string",
+        "description": "App UUID from apps_search."
+      },
+      "action": {
+        "type": "string",
+        "description": "Action name from apps_describe."
+      },
+      "arguments": {
+        "description": "Action arguments matching its input_schema. Do not put binary/media bytes here — pass a media_id.",
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      },
+      "manifest_revision": {
+        "type": "string",
+        "description": "From apps_describe. If it changed since, the call is rejected with manifest_changed — re-describe."
+      }
+    },
+    "required": [
+      "app_id",
+      "action",
+      "manifest_revision"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "app_id": {
+        "type": "string"
+      },
+      "action": {
+        "type": "string"
+      },
+      "manifest_revision": {
+        "type": "string"
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "data": {
+        "description": "App-specific result; its shape is the action's output_schema.",
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      },
+      "error": {
+        "type": "string"
+      },
+      "error_code": {
+        "type": "string"
+      },
+      "retryable": {
+        "type": "boolean"
+      },
+      "current_revision": {
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

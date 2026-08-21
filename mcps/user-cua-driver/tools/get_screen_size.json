@@ -1,0 +1,34 @@
+{
+  "name": "get_screen_size",
+  "description": "Return the logical size of the main display in points plus its backing scale factor. Agents click in points; Retina displays have scale_factor 2.0. Requires no TCC permissions.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "description": "Optional session id: declares/uses the agent cursor and per-session state for this run. The same id works over MCP, the CLI, or the raw socket, and follows the run across apps/windows. Omit to run cursor-less.",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "height": {
+        "type": "number"
+      },
+      "scale_factor": {
+        "type": "number"
+      },
+      "width": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "width",
+      "height",
+      "scale_factor"
+    ],
+    "additionalProperties": true
+  }
+}

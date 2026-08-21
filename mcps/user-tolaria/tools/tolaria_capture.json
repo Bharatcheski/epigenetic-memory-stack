@@ -1,0 +1,32 @@
+{
+  "name": "tolaria_capture",
+  "description": "Quickly capture an untyped note into the vault's Inbox folder for later organization (Tolaria capture-first workflow). Commits and pushes.\n\nArgs:\n  - vault\n  - text (string): the note content\n  - title (string, optional): otherwise a timestamp title is used\n\nReturns: the captured note's path and commit hash. Writes to git.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Quick note text; captured untyped into the Inbox folder"
+      },
+      "title": {
+        "type": "string",
+        "description": "Optional title; otherwise derived from a timestamp"
+      }
+    },
+    "required": [
+      "vault",
+      "text"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

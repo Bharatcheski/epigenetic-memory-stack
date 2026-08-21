@@ -1,0 +1,172 @@
+{
+  "name": "hotkey",
+  "description": "Press a key combination — e.g. `[\"cmd\", \"c\"]` for Copy, `[\"cmd\", \"shift\", \"4\"]` for screenshot selection. Follows the same `delivery_mode` ladder as click/type_text — it does NOT raise the window by default:\n• `background` (default): post the combo to the target pid WITHOUT fronting or raising it — uses the macOS 14+ auth-message envelope so Chromium/Electron accept it as trusted live input. No focus steal. `window_id` here only targets the combo; it does not raise.\n• `foreground`: briefly front the window (NSMenu path, < 1 ms via SLPSSetFrontProcessWithOptions) so native menu key-equivalents (Cmd+Z, Cmd+W) dispatch, then restore the prior frontmost — the explicit escalation for menu-bar shortcuts on non-Chromium apps that ignore a background combo. With x,y, the focused field receives the chord through the foreground HID queue (needed by native Chromium fields such as the omnibox). Requires window_id.\n\nA combo is never driver-verifiable (no read-back) → effect:\"unverifiable\"; confirm via screenshot. NOTE: a keyboard combo does NOT focus a text field — to type into a backgrounded Electron input, establish real renderer focus with a PIXEL click first, then `type_text`. If an app only accepts paste, call `clipboard_write`, then `clipboard_read` and verify its types (and text when applicable) before selecting or replacing editor content; only then send Cmd+V.\n\nRecognized modifiers: cmd/command, shift, option/alt, ctrl/control, fn. Non-modifier keys use the same vocabulary as `press_key`. Order: modifiers first, one non-modifier last.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "delivery_mode": {
+        "description": "Best-effort-background ladder rung (default \"background\"). \"background\": inject without fronting or raising the target — no focus steal. \"foreground\": briefly front the target, act, then restore the prior frontmost — the explicit last resort when a background attempt didn't land. Re-call with \"foreground\" only for the action that needs it.",
+        "enum": [
+          "background",
+          "foreground"
+        ],
+        "type": "string"
+      },
+      "keys": {
+        "description": "Modifier(s) and one non-modifier key, e.g. [\"cmd\", \"c\"].",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "type": "array"
+      },
+      "pid": {
+        "description": "Target process ID.",
+        "type": "integer"
+      },
+      "scope": {
+        "default": "window",
+        "description": "Use desktop with no pid/window_id to send the chord to the frontmost application.",
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "description": "Optional session id: declares/uses the agent cursor and per-session state for this run. The same id works over MCP, the CLI, or the raw socket, and follows the run across apps/windows. Omit to run cursor-less.",
+        "type": "string"
+      },
+      "window_id": {
+        "description": "Target window. Required for delivery_mode:\"foreground\" (the NSMenu activation needs a window). Does NOT itself raise the window — raising is gated on delivery_mode.",
+        "type": "integer"
+      },
+      "x": {
+        "description": "Screenshot-pixel X — the element px action form: pixel-click there to focus, then send the combo (so e.g. Cmd+V pastes into that field). Pass with y. Use for Chromium/Electron surfaces the background combo can't reach.",
+        "type": "number"
+      },
+      "y": {
+        "description": "Screenshot-pixel Y (see x).",
+        "type": "number"
+      }
+    },
+    "required": [
+      "keys"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered_count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "background",
+              "foreground",
+              "not_applicable",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "effect": {
+        "enum": [
+          "confirmed",
+          "partial",
+          "unverifiable",
+          "suspected_noop",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "escalation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "route_unavailable",
+              "delivery_failed",
+              "effect_unconfirmed",
+              "suspected_noop",
+              "permission_required"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "pixel",
+              "foreground",
+              "page",
+              "session"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "evidence": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "value_readback",
+                "window_change"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "route": {
+        "enum": [
+          "accessibility",
+          "synthetic_events",
+          "global_input",
+          "system_api",
+          "dom",
+          "trusted_input"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "effect",
+      "route"
+    ],
+    "additionalProperties": false
+  }
+}

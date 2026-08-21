@@ -1,0 +1,150 @@
+{
+  "name": "move_cursor",
+  "description": "Move a cursor to (x, y). In window scope (default), moves only the agent cursor overlay. With scope=desktop, moves the real OS pointer in native get_desktop_state screenshot coordinates.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cursor_id": {
+        "description": "Cursor instance to move. Default: 'default'.",
+        "type": "string"
+      },
+      "scope": {
+        "default": "window",
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "description": "Optional session id: declares/uses the agent cursor and per-session state for this run. The same id works over MCP, the CLI, or the raw socket, and follows the run across apps/windows. Omit to run cursor-less.",
+        "type": "string"
+      },
+      "x": {
+        "type": "number"
+      },
+      "y": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "x",
+      "y"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered_count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "background",
+              "foreground",
+              "not_applicable",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "effect": {
+        "enum": [
+          "confirmed",
+          "partial",
+          "unverifiable",
+          "suspected_noop",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "escalation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "route_unavailable",
+              "delivery_failed",
+              "effect_unconfirmed",
+              "suspected_noop",
+              "permission_required"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "pixel",
+              "foreground",
+              "page",
+              "session"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "evidence": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "value_readback",
+                "window_change"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "route": {
+        "enum": [
+          "accessibility",
+          "synthetic_events",
+          "global_input",
+          "system_api",
+          "dom",
+          "trusted_input"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "effect",
+      "route"
+    ],
+    "additionalProperties": false
+  }
+}

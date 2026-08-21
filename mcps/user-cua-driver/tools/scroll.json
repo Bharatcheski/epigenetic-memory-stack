@@ -1,0 +1,199 @@
+{
+  "name": "scroll",
+  "description": "Scroll the target pid. Two paths, picked by how you address the scroll:\n\n• **Targeted wheel path** — when you pass a target, either `element_index`/`element_token` (preferred) or window-local `x, y` pixels: the driver synthesizes a real mouse-wheel event (CGEventCreateScrollWheelEvent, at that screen point. The renderer hit-tests the wheel at the cursor, so the scroll lands on whatever element is under the point — exactly like physically rolling the wheel over it. This is the ONLY way to scroll a nested `overflow:auto` region (e.g. a scrollable <div> with no tabindex): such regions never take keyboard focus, so the keystroke path below no-ops on them. Use this for inner/nested scrollers in web views.\n\n• **Keystroke path (focused region)** — when you pass NO target (just pid + direction): synthesizes PageDown/PageUp (by='page') or Down/Up arrows (by='line'); horizontal uses Left/Right arrows. Drives the focused / page scroller only.\n\nMapping: by='page' → larger step; by='line' → smaller step; amount = number of wheel notches (targeted path) or keystroke repetitions (keystroke path).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "description": "Pixel-wheel path: number of wheel notches. Keystroke path: number of keystroke repetitions. Default: 3.",
+        "maximum": 50,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "by": {
+        "description": "Scroll granularity. Default: line.",
+        "enum": [
+          "line",
+          "page"
+        ],
+        "type": "string"
+      },
+      "delivery_mode": {
+        "description": "Best-effort-background ladder rung (default \"background\"). \"background\": inject without fronting or raising the target — no focus steal. \"foreground\": briefly front the target, act, then restore the prior frontmost — the explicit last resort when a background attempt didn't land. Re-call with \"foreground\" only for the action that needs it.",
+        "enum": [
+          "background",
+          "foreground"
+        ],
+        "type": "string"
+      },
+      "direction": {
+        "description": "Scroll direction.",
+        "enum": [
+          "up",
+          "down",
+          "left",
+          "right"
+        ],
+        "type": "string"
+      },
+      "element_index": {
+        "description": "Element index from get_window_state. Cua Driver 0.17 requires the matching `snapshot_id` alongside it. Prefer `element_token`, which carries both values.",
+        "type": "integer"
+      },
+      "element_token": {
+        "description": "Opaque per-snapshot element handle from `structuredContent.elements[].element_token`. If element_index, snapshot_id, or window_id are also supplied they must agree. Returns an explicit stale error once a newer snapshot supersedes it.",
+        "type": "string"
+      },
+      "pid": {
+        "type": "integer"
+      },
+      "scope": {
+        "default": "window",
+        "description": "Use desktop with x,y and no pid/window_id for native get_desktop_state screenshot coordinates.",
+        "enum": [
+          "window",
+          "desktop"
+        ],
+        "type": "string"
+      },
+      "session": {
+        "description": "Optional session id: declares/uses the agent cursor and per-session state for this run. The same id works over MCP, the CLI, or the raw socket, and follows the run across apps/windows. Omit to run cursor-less.",
+        "type": "string"
+      },
+      "snapshot_id": {
+        "description": "Snapshot handle from get_window_state. Required when targeting by element_index; stale snapshots fail closed.",
+        "pattern": "^s[0-9a-f]{8}$",
+        "type": "string"
+      },
+      "window_id": {
+        "type": "integer"
+      },
+      "x": {
+        "description": "Window-local screenshot X (top-left origin of the PNG from get_window_state). With `y`, routes through the pixel-wheel path at this point — use for a scrollable surface that isn't in the AX tree. Requires window_id to anchor the window→screen conversion.",
+        "type": "number"
+      },
+      "y": {
+        "description": "Window-local screenshot Y. See `x`.",
+        "type": "number"
+      }
+    },
+    "required": [
+      "direction"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "delivery": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered_count": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "background",
+              "foreground",
+              "not_applicable",
+              "unknown"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "effect": {
+        "enum": [
+          "confirmed",
+          "partial",
+          "unverifiable",
+          "suspected_noop",
+          "refused"
+        ],
+        "type": "string"
+      },
+      "escalation": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "enum": [
+              "route_unavailable",
+              "delivery_failed",
+              "effect_unconfirmed",
+              "suspected_noop",
+              "permission_required"
+            ],
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "pixel",
+              "foreground",
+              "page",
+              "session"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "reason"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "evidence": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "value_readback",
+                "window_change"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "route": {
+        "enum": [
+          "accessibility",
+          "synthetic_events",
+          "global_input",
+          "system_api",
+          "dom",
+          "trusted_input"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "effect",
+      "route"
+    ],
+    "additionalProperties": false
+  }
+}

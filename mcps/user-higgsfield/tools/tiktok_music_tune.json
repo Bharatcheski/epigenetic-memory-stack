@@ -1,0 +1,85 @@
+{
+  "name": "tiktok_music_tune",
+  "description": "Open the tuning editor for one Commercial Music Library track the user already picked (via tiktok_music_trending): trim start/end and set track/original volumes. Pass the same genre/country_code/date_range filters that were used when the track was found, or the lookup may miss. The user copies the final configuration from the editor and pastes it into the chat; pass those values to tiktok_publish. Read-only.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "Active TikTok account from tiktok_accounts."
+      },
+      "music_sound_id": {
+        "type": "string",
+        "description": "The picked track's id (from tiktok_music_trending / the user's paste)."
+      },
+      "genre": {
+        "description": "Same filter the track was found with, if any.",
+        "type": "string"
+      },
+      "country_code": {
+        "type": "string"
+      },
+      "date_range": {
+        "type": "string",
+        "enum": [
+          "1DAY",
+          "7DAY",
+          "30DAY",
+          "90DAY"
+        ]
+      }
+    },
+    "required": [
+      "connector_id",
+      "music_sound_id"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "track": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "duration_sec": {
+            "type": "number"
+          },
+          "preview_url": {
+            "type": "string"
+          },
+          "thumbnail_url": {
+            "type": "string"
+          },
+          "song_clip_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "song_clip_id"
+        ],
+        "additionalProperties": false
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

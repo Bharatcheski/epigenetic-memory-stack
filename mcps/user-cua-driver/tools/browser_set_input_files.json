@@ -1,0 +1,41 @@
+{
+  "name": "browser_set_input_files",
+  "description": "Assign one or more explicit absolute local files to an exact live <input type=file> ref through CDP. This bypasses native file pickers, rejects symlinks and non-regular files, and never returns local paths.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "files": {
+        "items": {
+          "description": "Absolute path to one local regular file.",
+          "type": "string"
+        },
+        "maxItems": 32,
+        "minItems": 1,
+        "type": "array"
+      },
+      "ref": {
+        "description": "Page element ref in the p<snapshot>:<index> namespace from get_browser_state. Refs are invalidated by navigation and by newer snapshots of the same tab.",
+        "type": "string"
+      },
+      "session": {
+        "description": "Stable caller-declared session id. Browser targets, tabs, and refs are scoped to this session.",
+        "type": "string"
+      },
+      "tab_id": {
+        "description": "Opaque tab id from get_browser_state (session-scoped).",
+        "type": "string"
+      },
+      "target_id": {
+        "description": "Opaque browser target id minted by get_browser_state (session-scoped; never a CDP id).",
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_id",
+      "tab_id",
+      "ref",
+      "files"
+    ],
+    "additionalProperties": true
+  }
+}

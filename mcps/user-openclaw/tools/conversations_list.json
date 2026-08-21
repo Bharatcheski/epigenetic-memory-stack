@@ -1,0 +1,27 @@
+{
+  "name": "conversations_list",
+  "description": "List OpenClaw channel-backed conversations available through session routes.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      },
+      "search": {
+        "type": "string"
+      },
+      "channel": {
+        "type": "string"
+      },
+      "includeDerivedTitles": {
+        "type": "boolean"
+      },
+      "includeLastMessage": {
+        "type": "boolean"
+      }
+    },
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

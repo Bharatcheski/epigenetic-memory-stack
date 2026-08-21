@@ -1,0 +1,8 @@
+{
+  "name": "permissions_list_open",
+  "description": "List open OpenClaw exec or plugin approval requests visible through the Gateway.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

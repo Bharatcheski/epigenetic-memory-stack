@@ -1,0 +1,44 @@
+{
+  "name": "tiktok_reconnect",
+  "description": "Re-run the TikTok OAuth for an existing connector in `error` status (expired/revoked access). Returns a fresh authorize_url — show it to the user as a link, then verify with tiktok_accounts.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "The connector to reconnect, from tiktok_accounts."
+      }
+    },
+    "required": [
+      "connector_id"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string"
+      },
+      "authorize_url": {
+        "description": "Show this URL to the user as a clickable link.",
+        "type": "string"
+      },
+      "expires_at": {
+        "description": "The authorize URL is valid until this time (~10 minutes).",
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

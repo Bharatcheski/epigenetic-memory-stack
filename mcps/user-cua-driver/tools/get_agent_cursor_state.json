@@ -1,0 +1,210 @@
+{
+  "name": "get_agent_cursor_state",
+  "description": "Return the session cursor's theme, semantic playback, position, visibility, and motion.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "motion": {
+        "properties": {
+          "arc_flow": {
+            "format": "double",
+            "type": "number"
+          },
+          "arc_size": {
+            "format": "double",
+            "type": "number"
+          },
+          "dwell_after_click_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "end_handle": {
+            "format": "double",
+            "type": "number"
+          },
+          "glide_duration_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "idle_hide_ms": {
+            "format": "double",
+            "type": "number"
+          },
+          "spring": {
+            "format": "double",
+            "type": "number"
+          },
+          "start_handle": {
+            "format": "double",
+            "type": "number"
+          },
+          "turn_radius": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "start_handle",
+          "end_handle",
+          "arc_size",
+          "arc_flow",
+          "spring",
+          "glide_duration_ms",
+          "dwell_after_click_ms",
+          "idle_hide_ms",
+          "turn_radius"
+        ],
+        "type": "object"
+      },
+      "position": {
+        "properties": {
+          "x": {
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "session": {
+        "type": "string"
+      },
+      "theme": {
+        "properties": {
+          "fallback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "reduced_motion": {
+            "enum": [
+              "auto",
+              "on",
+              "off"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "profile",
+          "reduced_motion",
+          "fallback"
+        ],
+        "type": "object"
+      },
+      "visual_state": {
+        "properties": {
+          "frame": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "modifiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "preempted_count": {
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "requested_action": {
+            "enum": [
+              "idle",
+              "observe",
+              "click",
+              "drag",
+              "scroll",
+              "text",
+              "key",
+              "navigate",
+              "app",
+              "transfer",
+              "record",
+              "system"
+            ],
+            "type": "string"
+          },
+          "resolved_action": {
+            "enum": [
+              "idle",
+              "observe",
+              "click",
+              "drag",
+              "scroll",
+              "text",
+              "key",
+              "navigate",
+              "app",
+              "transfer",
+              "record",
+              "system"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "requested_action",
+          "resolved_action",
+          "modifiers",
+          "phase",
+          "frame",
+          "preempted_count"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "session",
+      "enabled",
+      "position",
+      "theme",
+      "visual_state",
+      "motion"
+    ],
+    "additionalProperties": true
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "name": "show_generation_by_ids",
+  "description": "Render exactly 1-60 requested generation jobs in the full-profile gallery widget, ordered by index and paginated locally in groups of 12. Use once every jobs_wait group is terminal for generate_image_batch, generate_video_batch, or generate_audio_batch. Pass the complete indexed set collected from the batch tools. This tool fetches only those job IDs in bounded groups: it never loads generation history, uses cursors, requests additional pages, or adds other jobs. Do not use show_generations or job_display to present a completed batch.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "jobs": {
+        "minItems": 1,
+        "maxItems": 60,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Stable index returned by the batch generation tool."
+            },
+            "job_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "required": [
+            "index",
+            "job_id"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Exact full-profile generation jobs to display. Results are ordered by index and paginated locally."
+      }
+    },
+    "required": [
+      "jobs"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "audio",
+                "3d"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "waiting",
+                "queued",
+                "dna",
+                "script",
+                "visuals",
+                "vision",
+                "flow",
+                "in_progress",
+                "ip_detect",
+                "completed",
+                "canceled",
+                "failed",
+                "nsfw",
+                "ip_detected"
+              ]
+            },
+            "model": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "prompt": {
+                  "default": "",
+                  "type": "string"
+                },
+                "aspect_ratio": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "duration": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "voice": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": {}
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reference_images": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {},
+                            "additionalProperties": {}
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "input_images": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "medias": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "data": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "image": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "soul_id": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "custom_reference_id": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": {}
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "soul_reference": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "soul_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "preview_url": {
+                          "type": "string"
+                        },
+                        "thumbnail_url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "soul_id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "presetMeta": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "prompt"
+              ],
+              "additionalProperties": {}
+            },
+            "results": {
+              "type": "object",
+              "properties": {
+                "rawUrl": {
+                  "type": "string"
+                },
+                "minUrl": {
+                  "type": "string"
+                },
+                "thumbnailUrl": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "vtt": {
+                  "type": "string"
+                },
+                "waveformUrl": {
+                  "type": "string"
+                },
+                "durationSec": {
+                  "type": "number"
+                },
+                "autosprite": {
+                  "type": "object",
+                  "properties": {
+                    "atlasUrl": {
+                      "type": "string"
+                    },
+                    "audioUrl": {
+                      "type": "string"
+                    },
+                    "frameWidth": {
+                      "type": "number"
+                    },
+                    "frameHeight": {
+                      "type": "number"
+                    },
+                    "frameCount": {
+                      "type": "number"
+                    },
+                    "columns": {
+                      "type": "number"
+                    },
+                    "spritesheetId": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "rawUrl"
+              ],
+              "additionalProperties": false
+            },
+            "createdAt": {
+              "type": "number"
+            },
+            "batch_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "type",
+            "status",
+            "model",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "jobs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "job_id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "waiting",
+                    "queued",
+                    "dna",
+                    "script",
+                    "visuals",
+                    "vision",
+                    "flow",
+                    "in_progress",
+                    "ip_detect",
+                    "completed",
+                    "canceled",
+                    "failed",
+                    "nsfw",
+                    "ip_detected"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "const": "lookup_failed"
+                }
+              ]
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "audio",
+                "3d"
+              ]
+            },
+            "model": {
+              "type": "string"
+            },
+            "result_url": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "index",
+            "job_id",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "all_found": {
+        "type": "boolean",
+        "description": "True when every requested job ID was fetched. Failed generations still count as found."
+      }
+    },
+    "required": [
+      "items",
+      "jobs",
+      "all_found"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

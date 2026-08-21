@@ -1,0 +1,19 @@
+{
+  "name": "bring_to_front",
+  "description": "Persistently activate an app and leave it in the foreground. Most input does not need this; use it only for a focus-proxy surface that must remain foreground across interactions. With window_id, success means the exact ordinary macOS window was independently verified as the focused window and first in WindowServer layer-0 order. Request acceptance alone is reported as a partial result, never as activation. This DOES steal foreground.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pid": {
+        "type": "integer"
+      },
+      "window_id": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "pid"
+    ],
+    "additionalProperties": false
+  }
+}

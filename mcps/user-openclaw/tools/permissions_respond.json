@@ -1,0 +1,34 @@
+{
+  "name": "permissions_respond",
+  "description": "Allow or deny one pending OpenClaw exec or plugin approval request.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "exec",
+          "plugin"
+        ]
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "decision": {
+        "type": "string",
+        "enum": [
+          "allow-once",
+          "allow-always",
+          "deny"
+        ]
+      }
+    },
+    "required": [
+      "kind",
+      "id",
+      "decision"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

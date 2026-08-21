@@ -1,0 +1,23 @@
+---
+pid: 60436
+cwd: "/Users/preetijhawar/Desktop/master toolkit"
+command: "lms ps 2>/dev/null; echo \"---\"; curl -s http://localhost:1234/v1/chat/completions -H \"Content-Type: application/json\" -d '{\"model\":\"ibm/granite-4-h-tiny\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hello in one short sentence.\"}],\"max_tokens\":50,\"temperature\":0.7}' 2>/dev/null | python3 -m json.tool 2>/dev/null | head -30"
+title: "Test Granite via LM Studio API"
+status: succeeded
+started_at: 2026-08-14T10:18:13.228Z
+running_for_ms: 770165   
+---
+
+IDENTIFIER              MODEL                   STATUS              SIZE       CONTEXT    PARALLEL    DEVICE    TTL
+ibm/granite-4-h-tiny    ibm/granite-4-h-tiny    PROCESSINGPROMPT    4.23 GB    16384      4           Local        
+
+---
+{
+    "error": "Engine protocol predict stream timed out after 600000ms without receiving data."
+}
+
+---
+exit_code: 0
+elapsed_ms: 768888
+ended_at: 2026-08-14T10:31:02.116Z
+---

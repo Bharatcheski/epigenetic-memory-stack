@@ -1,0 +1,173 @@
+{
+  "name": "tiktok_prepare_publish",
+  "description": "Step 1 of publishing to TikTok. Validates the media and TikTok account, creates a publish session, and returns what the user must review and choose (preview, privacy options, required declarations, confirmations). The media URL must be a Higgsfield-hosted asset (TikTok requires a verified source domain). Then collect the user's choices and call tiktok_publish. mode=DIRECT_POST posts to the profile; mode=UPLOAD_TO_DRAFT saves to the user's TikTok drafts. MEDIA LIMITS — check before calling, and convert or downscale locally if a file does not comply; a rejected file costs a full convert-and-re-upload round trip, and TikTok rejects some files only asynchronously, after the post was submitted. Photos: JPEG or WebP only (PNG is rejected by TikTok, and Higgsfield image generation emits PNG — convert first), each at most 20 MB, resolution must fit within 1920x1080 or 1080x1920, up to 35 images. Videos: MP4, WebM or MOV, at most 1 GB, 3-600 seconds, at least 360 px on both sides, 23-60 FPS.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "Active TikTok account from tiktok_accounts."
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "DIRECT_POST",
+          "UPLOAD_TO_DRAFT"
+        ]
+      },
+      "media_type": {
+        "type": "string",
+        "enum": [
+          "VIDEO",
+          "PHOTO"
+        ]
+      },
+      "video_url": {
+        "description": "Required for VIDEO. Must be a Higgsfield-hosted asset URL.",
+        "type": "string",
+        "format": "uri"
+      },
+      "photo_images": {
+        "description": "Required for PHOTO. Higgsfield-hosted image URLs.",
+        "minItems": 1,
+        "maxItems": 35,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "photo_cover_index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "title": {
+        "description": "Caption / title.",
+        "type": "string",
+        "maxLength": 150
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "privacy_level": {
+        "description": "Prefill for the publish form — pass ONLY if the user already stated it explicitly.",
+        "type": "string",
+        "enum": [
+          "PUBLIC_TO_EVERYONE",
+          "MUTUAL_FOLLOW_FRIENDS",
+          "FOLLOWER_OF_CREATOR",
+          "SELF_ONLY"
+        ]
+      },
+      "allow_comment": {
+        "description": "Prefill — only if the user already stated it.",
+        "type": "boolean"
+      },
+      "allow_duet": {
+        "description": "Prefill — only if the user already stated it.",
+        "type": "boolean"
+      },
+      "allow_stitch": {
+        "description": "Prefill — only if the user already stated it.",
+        "type": "boolean"
+      },
+      "is_aigc": {
+        "description": "Prefill — only if the user already stated whether the media is AI-generated.",
+        "type": "boolean"
+      },
+      "commercial_content_disclosure": {
+        "description": "Prefill — only if the user already stated it.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "your_brand": {
+            "type": "boolean"
+          },
+          "branded_content": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "your_brand",
+          "branded_content"
+        ]
+      }
+    },
+    "required": [
+      "connector_id",
+      "mode",
+      "media_type"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "publish_session_id": {
+        "type": "string"
+      },
+      "publish_session_expires_at": {
+        "type": "string"
+      },
+      "connector_id": {
+        "description": "Echoed for the publish-form widget's server calls.",
+        "type": "string"
+      },
+      "mode": {
+        "type": "string"
+      },
+      "media_type": {
+        "type": "string"
+      },
+      "preview": {},
+      "privacy_level_options": {},
+      "interaction_settings": {},
+      "required_confirmations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "required_user_choices": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "declarations": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      },
+      "prefill": {
+        "description": "Choices the user already made in chat; the publish form starts from these.",
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      },
+      "instructions": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

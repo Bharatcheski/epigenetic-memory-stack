@@ -1,0 +1,169 @@
+{
+  "name": "tiktok_publish",
+  "description": "Step 2 of publishing. Call only after tiktok_prepare_publish and after collecting the user's explicit choices and confirmations. Pass the publish_session_id from prepare (the media is locked to it — do not resend URLs). Set every flag listed in the prepare response's required_confirmations to true; these represent real user consent (AIGC/branded-content/music/privacy). Optionally attach a commercial track via music_sound_id from tiktok_music_trending (DIRECT_POST only). Returns a publish_id for tiktok_publish_status. PUBLISH QUOTAS per account, enforced before TikTok is called: at most 5 posts per minute and 13 posts per 24 hours, both rolling (TikTok's own ceiling is 6/minute and 15/day). A rejection returns code=cadence_burst or cadence_daily plus retry_after_seconds — wait that long instead of retrying, since retrying sooner only earns another rejection. Failed attempts and drafts do not consume quota; a post TikTok accepted does. Duration, frame size and frame rate are measured from the media file itself by tiktok_prepare_publish, before a publish slot is spent — there is no duration argument, never ask the user for one. music_sound_volume, video_original_sound_volume, music_sound_start and music_sound_end apply only together with music_sound_id and only to videos; without a track, or on a photo post, they are ignored. MEDIA LIMITS — check before calling, and convert or downscale locally if a file does not comply; a rejected file costs a full convert-and-re-upload round trip, and TikTok rejects some files only asynchronously, after the post was submitted. Photos: JPEG or WebP only (PNG is rejected by TikTok, and Higgsfield image generation emits PNG — convert first), each at most 20 MB, resolution must fit within 1920x1080 or 1080x1920, up to 35 images. Videos: MP4, WebM or MOV, at most 1 GB, 3-600 seconds, at least 360 px on both sides, 23-60 FPS.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "connector_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+      },
+      "publish_session_id": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "description": "From tiktok_prepare_publish."
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "DIRECT_POST",
+          "UPLOAD_TO_DRAFT"
+        ]
+      },
+      "media_type": {
+        "type": "string",
+        "enum": [
+          "VIDEO",
+          "PHOTO"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 150
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 4000
+      },
+      "privacy_level": {
+        "description": "Required for DIRECT_POST; pick from prepare's privacy_level_options.",
+        "type": "string",
+        "enum": [
+          "PUBLIC_TO_EVERYONE",
+          "MUTUAL_FOLLOW_FRIENDS",
+          "FOLLOWER_OF_CREATOR",
+          "SELF_ONLY"
+        ]
+      },
+      "allow_comment": {
+        "type": "boolean"
+      },
+      "allow_duet": {
+        "type": "boolean"
+      },
+      "allow_stitch": {
+        "type": "boolean"
+      },
+      "auto_add_music": {
+        "type": "boolean"
+      },
+      "music_sound_id": {
+        "description": "Commercial Music Library track to attach: song_clip_id from tiktok_music_trending. DIRECT_POST only — drafts don't keep music. Mutually exclusive with auto_add_music.",
+        "type": "string"
+      },
+      "music_sound_volume": {
+        "description": "Track volume 0-100. Defaults to 50. VIDEO only.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "video_original_sound_volume": {
+        "description": "Original video audio volume 0-100. Defaults to 50 (0 mutes the user's own audio). VIDEO only.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "music_sound_start": {
+        "description": "Track trim start in milliseconds (65000 starts the track at 1:05). Defaults to the track beginning. VIDEO only.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "music_sound_end": {
+        "description": "Track trim end in milliseconds. Defaults to the video duration. VIDEO only.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "is_aigc": {
+        "description": "Set true for AI-generated/edited media (AIGC disclosure).",
+        "type": "boolean"
+      },
+      "commercial_content_disclosure": {
+        "description": "DIRECT_POST: if enabled, at least one of your_brand / branded_content must be true.",
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "your_brand": {
+            "type": "boolean"
+          },
+          "branded_content": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled",
+          "your_brand",
+          "branded_content"
+        ]
+      },
+      "user_confirmed": {
+        "type": "boolean"
+      },
+      "preview_confirmed": {
+        "type": "boolean"
+      },
+      "music_usage_confirmed": {
+        "type": "boolean"
+      },
+      "processing_notice_acknowledged": {
+        "type": "boolean"
+      },
+      "privacy_level_selected_by_user": {
+        "type": "boolean"
+      },
+      "interaction_settings_selected_by_user": {
+        "type": "boolean"
+      },
+      "commercial_content_disclosure_selected_by_user": {
+        "type": "boolean"
+      },
+      "branded_content_policy_confirmed": {
+        "description": "Required when branded_content is disclosed.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "connector_id",
+      "publish_session_id",
+      "mode",
+      "media_type",
+      "user_confirmed",
+      "preview_confirmed"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "publish_id": {
+        "description": "Pass to tiktok_publish_status.",
+        "type": "string"
+      },
+      "result": {},
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

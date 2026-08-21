@@ -1,0 +1,14 @@
+{
+  "name": "install_ffmpeg",
+  "description": "Install the ffmpeg binary used by start_recording's video capture (Linux/Windows; macOS records natively and needs no ffmpeg). Two-step and confirmed: called without `confirm` it only REPORTS the exact install command for this platform's package manager; pass `confirm: true` to actually run it. No-op if ffmpeg is already on PATH. ffmpeg is run as a separate process, never linked into the driver.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "confirm": {
+        "description": "Run the install command. Without it, only the planned command is reported.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+}

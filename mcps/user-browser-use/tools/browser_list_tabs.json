@@ -1,0 +1,8 @@
+{
+  "name": "browser_list_tabs",
+  "description": "List all open tabs",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

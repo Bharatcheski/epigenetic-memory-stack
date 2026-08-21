@@ -1,0 +1,14 @@
+{
+  "name": "browser_screenshot",
+  "description": "Take a screenshot of the current page. Returns viewport metadata as text and the screenshot as an image.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "full_page": {
+        "type": "boolean",
+        "description": "Whether to capture the full scrollable page or just the visible viewport",
+        "default": false
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "set_agent_cursor_enabled",
+  "description": "Show or hide the agent cursor owned by a session.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "enabled"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "session": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "session",
+      "enabled"
+    ],
+    "additionalProperties": true
+  }
+}

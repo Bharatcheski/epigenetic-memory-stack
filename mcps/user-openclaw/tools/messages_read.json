@@ -1,0 +1,22 @@
+{
+  "name": "messages_read",
+  "description": "Read recent messages for one OpenClaw conversation.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session_key": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200
+      }
+    },
+    "required": [
+      "session_key"
+    ],
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

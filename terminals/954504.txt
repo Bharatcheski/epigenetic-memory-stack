@@ -1,0 +1,36 @@
+---
+pid: 5918
+cwd: "/Users/preetijhawar/Desktop/master toolkit"
+command: "diff -rq \"/Users/preetijhawar/Documents/Obsidian_AI_Memory\" \"/tmp/tolaria-vault-check\" 2>&1 | head -30; ls -la \"/Users/preetijhawar/Documents/Obsidian_AI_Memory/.git\" 2>&1; ls -la \"/Users/preetijhawar/Documents/Obsidian_AI_Memory/.git.nosync\" 2>&1"
+title: "Compare local vault to remote clone"
+status: failed   
+started_at: 2026-08-13T08:39:27.447Z
+running_for_ms: 1298866  
+---
+diff: /Users/preetijhawar/Documents/Obsidian_AI_Memory/.git: No such file or directory
+diff: /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/sources: Directory loop detected
+diff: /tmp/tolaria-vault-check/llm-wiki/sources: Directory loop detected
+diff: /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/wiki/topics: Directory loop detected
+diff: /tmp/tolaria-vault-check/llm-wiki/wiki/topics: Directory loop detected
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory: .DS_Store
+Files /Users/preetijhawar/Documents/Obsidian_AI_Memory/.obsidian/app.json and /tmp/tolaria-vault-check/.obsidian/app.json differ
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/.obsidian: appearance.json
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/.obsidian: core-plugins.json
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/.obsidian: workspace.json
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/00-Agent: .DS_Store
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/01-Projects/Bionic-Local-Memory: .bionic
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/01-Projects/Bionic-Local-Memory: chats
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/01-Projects/Bionic-Local-Memory: notes
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/02-Chats: .DS_Store
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/raw: assets
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/raw: master-tool-skill-lists
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/wiki: queries
+Only in /Users/preetijhawar/Documents/Obsidian_AI_Memory/llm-wiki/wiki: sources
+lrwx------@ 1 preetijhawar  staff  11 Aug 12 20:28 /Users/preetijhawar/Documents/Obsidian_AI_Memory/.git -> .git.nosync
+ls: /Users/preetijhawar/Documents/Obsidian_AI_Memory/.git.nosync: No such file or directory
+
+---
+exit_code: 1
+elapsed_ms: 1298866
+ended_at: 2026-08-13T09:01:06.313Z
+---

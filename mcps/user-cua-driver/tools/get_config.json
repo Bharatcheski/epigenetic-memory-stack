@@ -1,0 +1,8 @@
+{
+  "name": "get_config",
+  "description": "Return the current cua-driver-rs configuration.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

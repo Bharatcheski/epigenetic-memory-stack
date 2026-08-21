@@ -1,0 +1,54 @@
+{
+  "name": "notion-create-folder",
+  "description": "Creates an empty Notion Folder. Set parent.page_id for a top-level Folder owned by a page, or parent.folder_id to create a nested Folder inside another Folder. A page-owned Folder is not inserted into the page's content. A nested Folder is appended to its parent Folder's content. The Folder inherits access from its parent.\n\nThis tool creates only the empty Folder. It is non-idempotent and creates a new Folder on every successful call.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "parent": {
+        "description": "Where to create the Folder.",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "page_id": {
+                "type": "string",
+                "description": "The ID of the page that will own the Folder."
+              }
+            },
+            "required": [
+              "page_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "folder_id": {
+                "type": "string",
+                "description": "The ID of the Folder that will contain the new Folder."
+              }
+            },
+            "required": [
+              "folder_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "title": {
+        "type": "string",
+        "description": "The title of the new Folder."
+      }
+    },
+    "required": [
+      "parent",
+      "title"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": {}
+  },
+  "plugin": "notion-workspace",
+  "marketplace": "cursor-public",
+  "pluginId": "404",
+  "marketplaceId": "34"
+}

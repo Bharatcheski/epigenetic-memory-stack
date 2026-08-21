@@ -1,0 +1,62 @@
+{
+  "name": "tiktok_accounts",
+  "description": "List the user's connected TikTok accounts. Returns each account's connector_id (needed by other tiktok_* tools) and status. `active` accounts are ready; `error` accounts need tiktok_reconnect; no accounts ⇒ offer tiktok_connect. Read-only.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "accounts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "connector_id": {
+              "type": "string",
+              "description": "Pass this id to the other tiktok_* tools."
+            },
+            "name": {
+              "type": "string"
+            },
+            "username": {
+              "description": "TikTok @handle when known.",
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "description": "`active` = ready to use; `error` = needs reconnect; `pending` = OAuth not finished."
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "last_error": {
+              "type": "string"
+            },
+            "connected_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "connector_id",
+            "name",
+            "status",
+            "enabled",
+            "connected_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "error": {
+        "type": "string"
+      },
+      "request_id": {
+        "description": "MCP server HTTP request ID for support/debugging. If present, show it to the user.",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "additionalProperties": false
+  }
+}

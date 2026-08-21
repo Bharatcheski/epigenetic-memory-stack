@@ -1,0 +1,21 @@
+{
+  "name": "show_confetti",
+  "description": "Celebrate a meaningful user or agent accomplishment by displaying a shower of confetti in Cursor. Optionally pass message to show a toast with the celebration text, and from to attribute it (defaults to the calling agent's name).",
+  "arguments": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "message": {
+        "description": "Optional short toast message shown with the confetti. Omit for confetti only.",
+        "type": "string",
+        "maxLength": 200
+      },
+      "from": {
+        "description": "Optional attribution label shown under the toast as \"From {from}\". Defaults to the calling agent's name when available.",
+        "type": "string",
+        "maxLength": 100
+      }
+    },
+    "additionalProperties": false
+  }
+}

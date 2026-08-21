@@ -1,0 +1,43 @@
+{
+  "name": "tolaria_list_notes",
+  "description": "List notes in a vault, optionally filtered by type, linked hub (area), or title substring. Excludes Type-definition documents. Read-only.\n\nArgs:\n  - vault\n  - type (string, optional)\n  - area (string, optional): hub title the note links to\n  - query (string, optional): title substring match\n  - response_format ('markdown' | 'json')\n\nReturns: matching notes with title, path, type, and relationships.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "work",
+          "personal"
+        ],
+        "description": "Which vault to operate on. Defined in TOLARIA_*_PATH env vars."
+      },
+      "type": {
+        "type": "string",
+        "description": "Filter to a single note type, e.g. 'Reference', 'Project', 'Task'"
+      },
+      "area": {
+        "type": "string",
+        "description": "Filter to notes linked (belongs_to or related_to) to this hub title"
+      },
+      "query": {
+        "type": "string",
+        "description": "Filter to notes whose title contains this substring (case-insensitive)"
+      },
+      "response_format": {
+        "type": "string",
+        "enum": [
+          "markdown",
+          "json"
+        ],
+        "default": "markdown",
+        "description": "Output format"
+      }
+    },
+    "required": [
+      "vault"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}
