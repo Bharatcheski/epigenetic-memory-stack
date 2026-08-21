@@ -1,0 +1,16 @@
+---
+pid: 49391
+cwd: "/Users/preetijhawar/Documents/Obsidian_AI_Memory"
+command: "rg -i graphiti \"/Users/preetijhawar/Desktop\" \"/Users/preetijhawar/Documents/Obsidian_AI_Memory\" --glob '!**/.git/**' --glob '!**/node_modules/**' --glob '!**/.venv*/**' 2>/dev/null | head -30"
+title: "Search Graphiti in Desktop and vault"
+status: succeeded
+started_at: 2026-08-21T06:10:48.965Z
+running_for_ms: 2017064  
+---
+/Users/preetijhawar/Desktop/master toolkit/PYDANTIC-AI-SETUP.md:Cross-machine **Pydantic state blobs** are versioned on the `pydantic-states` branch in [tolaria-vault](https://github.com/Bharatcheski/tolaria-vault). Vault doc: `03-Memory/MEMORY-STACK-BRANCHES.md` (via `~/Desktop/tolaria-vault`). Layer 2 structured memory is **Graphiti** (`graphiti-kg` branch) — not replaced by PydanticAI.
+
+---
+exit_code: 0
+elapsed_ms: 2017063
+ended_at: 2026-08-21T06:44:26.028Z
+---

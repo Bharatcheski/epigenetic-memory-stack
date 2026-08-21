@@ -1,0 +1,16 @@
+---
+pid: 56087
+cwd: "/Users/preetijhawar/Documents/Obsidian_AI_Memory"
+command: "cd \"/Users/preetijhawar/Desktop/Grok-Agent\" && git status -sb 2>&1 & sleep 20; jobs; fg 2>/dev/null || true"
+title: "Grok-Agent git status with wait"
+status: succeeded
+started_at: 2026-08-21T06:47:18.472Z
+running_for_ms: 26034    
+---
+[3]  + running    git status -sb 2>&1
+
+---
+exit_code: 0
+elapsed_ms: 26015
+ended_at: 2026-08-21T06:47:44.487Z
+---

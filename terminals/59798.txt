@@ -1,0 +1,64 @@
+---
+pid: 49104
+cwd: "/Users/preetijhawar/Documents/Obsidian_AI_Memory"
+command: "head -100 \"/Users/preetijhawar/Desktop/master toolkit/PYDANTIC-AI-SETUP.md\"; rg -i graphiti \"/Users/preetijhawar\" --glob '*.md' -g '!**/node_modules/**' -g '!**/.git/**' 2>/dev/null | head -25"
+title: "Read PYDANTIC setup and find Graphiti refs"
+status: succeeded
+started_at: 2026-08-21T06:09:34.995Z
+running_for_ms: 68655    
+---
+# PydanticAI — local setup (M1 8GB)
+
+**Role in stack:** Supporting layer for type-safe structured outputs and light orchestration — sits *under* Hermes/OpenClaw, not a replacement brain. Pairs well with LiteLLM routing and local OpenAI-compatible endpoints (Bionic/Granite, Ollama, LM Studio).
+
+## Install status (this Mac)
+
+| Package | Version | Location |
+|---------|---------|----------|
+| pydantic | 2.13.4 | `master toolkit/.venv-pydantic-ai` |
+| pydantic-ai | 2.31.0 | same venv (Python 3.11) |
+
+System Python 3.14 / 3.12: **not** installed globally (intentional — keep agent deps isolated).
+
+## Activate
+
+```bash
+cd ~/Desktop/master\ toolkit
+source .venv-pydantic-ai/bin/activate
+```
+
+## Granite via Bionic (localhost:1234)
+
+1. Open Bionic, load `ibm/granite-4-h-tiny` (one heavy model at a time on 8 GB).
+2. Run the example:
+
+```bash
+python examples/granite_structured.py
+```
+
+Uses `OpenAIChatModel` + dummy `api_key` (required by OpenAI client, ignored locally).
+
+## LiteLLM path (when router is up)
+
+Point PydanticAI at LiteLLM instead of Bionic directly:
+
+```python
+OpenAIProvider(base_url="http://127.0.0.1:4000/v1", api_key="litellm-key")
+```
+
+LiteLLM can route to Granite, Ollama on SSD, or cloud fallbacks — same PydanticAI agent code.
+
+## When to use
+
+- **Yes:** Validating LLM JSON into Pydantic models, small tool-calling agents, skill wrappers.
+- **No:** Heavy multi-agent Kanban (Hermes), long-horizon research (DeerFlow), or replacing Bionic chat UI.
+
+## Vault references
+
+Listed in `Master_Tool_Skill_List_Basic_Curated.md` only — no prior install or integration notes until this file.
+
+---
+exit_code: 0
+elapsed_ms: 68654
+ended_at: 2026-08-21T06:10:43.649Z
+---
