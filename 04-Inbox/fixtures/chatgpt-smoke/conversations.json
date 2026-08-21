@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Cloud Agent smoke test",
+    "create_time": 1754985600,
+    "update_time": 1754985600,
+    "mapping": {
+      "root": {
+        "id": "root",
+        "message": null,
+        "children": ["user-1"]
+      },
+      "user-1": {
+        "id": "user-1",
+        "message": {
+          "author": { "role": "user" },
+          "content": { "parts": ["Verify ChatGPT import works in Cloud Agent."] },
+          "create_time": 1754985600
+        },
+        "children": ["assistant-1"]
+      },
+      "assistant-1": {
+        "id": "assistant-1",
+        "message": {
+          "author": { "role": "assistant" },
+          "content": { "parts": ["Import pipeline is working."] },
+          "create_time": 1754985601
+        },
+        "children": []
+      }
+    }
+  }
+]

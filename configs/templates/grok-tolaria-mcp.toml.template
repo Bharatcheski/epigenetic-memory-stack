@@ -1,0 +1,15 @@
+# Append to ~/.grok/config.toml (or use: grok mcp add tolaria ...)
+# Replace $HOME with your home path if Grok does not expand env.
+
+[mcp_servers.tolaria]
+command = "node"
+args = ["$HOME/Desktop/Grok-Agent/tolaria-mcp/dist/index.js"]
+enabled = true
+
+[mcp_servers.tolaria.env]
+TOLARIA_WORK_PATH = "$HOME/Documents/Obsidian_AI_Memory"
+TOLARIA_PERSONAL_PATH = "$HOME/Documents/Obsidian_AI_Memory"
+TOLARIA_GIT_REMOTE = "origin"
+TOLARIA_GIT_BRANCH = "main"
+TOLARIA_COMMIT_NAME = "Bharatcheski"
+TOLARIA_COMMIT_EMAIL = "240055227+baurangabadkar-eng@users.noreply.github.com"

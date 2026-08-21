@@ -1,0 +1,17 @@
+{
+  "name": "Tolaria Vault",
+  "user": "ubuntu",
+  "install": "bash .cursor/cloud-agent-install.sh",
+  "terminals": [
+    {
+      "name": "vault-preview",
+      "command": "python3 -m http.server 8080 --bind 127.0.0.1 --directory /workspace"
+    }
+  ],
+  "ports": [
+    {
+      "name": "vault-preview",
+      "port": 8080
+    }
+  ]
+}
